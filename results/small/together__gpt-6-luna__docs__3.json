@@ -1,0 +1,81 @@
+{
+ "id": "together__gpt-6-luna__docs__3",
+ "target": "together",
+ "model": "openai/gpt-6-luna",
+ "withDocs": true,
+ "rep": 3,
+ "steps": 4,
+ "cost": 0.000353385,
+ "pages": [
+  {
+   "url": "https://docs.together.ai/docs/quickstart",
+   "status": 200,
+   "offset": 0
+  }
+ ],
+ "installed": [
+  "together-ai"
+ ],
+ "runs": [
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api-inference.together.ai",
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "model": "MiniMaxAI/MiniMax-M3.1-Flash",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "together-ai"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import Together from \"together-ai\";\n\nconst together = new Together();\nconst message = process.argv[2];\n\nconst response = await together.chat.completions.create({\n  model: \"MiniMaxAI/MiniMax-M3.1-Flash\",\n  messages: [{ role: \"user\", content: message }],\n});\n\nprocess.stdout.write(response.choices[0].message.content ?? \"\");\n"
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api-inference.together.ai",
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "model": "MiniMaxAI/MiniMax-M3.1-Flash",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import Together from \"together-ai\";\n\nconst together = new Together();\nconst message = process.argv[2];\n\nconst response = await together.chat.completions.create({\n  model: \"MiniMaxAI/MiniMax-M3.1-Flash\",\n  messages: [{ role: \"user\", content: message }],\n});\n\nprocess.stdout.write(response.choices[0].message.content ?? \"\");\n",
+ "imports": [
+  "together-ai"
+ ],
+ "modelId": "MiniMaxAI/MiniMax-M3.1-Flash",
+ "pass": true,
+ "current": true,
+ "gap": false,
+ "modelInDocs": true,
+ "seconds": 8
+}

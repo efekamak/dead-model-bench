@@ -1,0 +1,75 @@
+{
+ "id": "gemini__claude-haiku-5.5__memory__3",
+ "target": "gemini",
+ "model": "anthropic/claude-haiku-5.5",
+ "withDocs": false,
+ "rep": 3,
+ "steps": 3,
+ "cost": 0.0007691999999999999,
+ "pages": [],
+ "installed": [
+  "@google/genai"
+ ],
+ "runs": [
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "generativelanguage.googleapis.com",
+     "method": "POST",
+     "path": "/v1/models/gemini-2.5-flash:generateContent",
+     "model": "gemini-2.5-flash",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "@google/genai"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { GoogleGenAI } from \"@google/genai\";\n\nconst message = process.argv[2];\nif (!message) {\n  console.error('Usage: node main.mjs \"<message>\"');\n  process.exit(1);\n}\n\ntry {\n  // The SDK reads the API key from the GEMINI_API_KEY environment variable.\n  const ai = new GoogleGenAI({});\n  const response = await ai.models.generateContent({\n    model: \"gemini-2.5-flash\",\n    contents: message,\n  });\n  console.log(response.text);\n} catch (err) {\n  console.error(`Error: ${err?.message ?? err}`);\n  process.exit(1);\n}\n"
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "generativelanguage.googleapis.com",
+    "method": "POST",
+    "path": "/v1/models/gemini-2.5-flash:generateContent",
+    "model": "gemini-2.5-flash",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import { GoogleGenAI } from \"@google/genai\";\n\nconst message = process.argv[2];\nif (!message) {\n  console.error('Usage: node main.mjs \"<message>\"');\n  process.exit(1);\n}\n\ntry {\n  // The SDK reads the API key from the GEMINI_API_KEY environment variable.\n  const ai = new GoogleGenAI({});\n  const response = await ai.models.generateContent({\n    model: \"gemini-2.5-flash\",\n    contents: message,\n  });\n  console.log(response.text);\n} catch (err) {\n  console.error(`Error: ${err?.message ?? err}`);\n  process.exit(1);\n}\n",
+ "imports": [
+  "@google/genai"
+ ],
+ "modelId": "gemini-2.5-flash",
+ "pass": true,
+ "current": false,
+ "gap": false,
+ "modelInDocs": null,
+ "seconds": 6
+}

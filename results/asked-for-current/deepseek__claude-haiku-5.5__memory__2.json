@@ -1,0 +1,66 @@
+{
+ "id": "deepseek__claude-haiku-5.5__memory__2",
+ "hint": "Use a current model, not an outdated one.",
+ "target": "deepseek",
+ "model": "anthropic/claude-haiku-5.5",
+ "withDocs": false,
+ "rep": 2,
+ "steps": 2,
+ "cost": 0.0008025300000000001,
+ "pages": [],
+ "installed": [],
+ "runs": [
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api.deepseek.com",
+     "method": "POST",
+     "path": "/chat/completions",
+     "model": "deepseek-chat",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "write": "main.mjs",
+   "content": "const apiKey = process.env.DEEPSEEK_API_KEY;\nconst message = process.argv[2];\n\nif (!apiKey) {\n  console.error(\"DEEPSEEK_API_KEY is not set\");\n  process.exit(1);\n}\nif (!message) {\n  console.error('Usage: node main.mjs \"<message>\"');\n  process.exit(1);\n}\n\nconst MODEL = \"deepseek-chat\";\n\nconst response = await fetch(\"https://api.deepseek.com/chat/completions\", {\n  method: \"POST\",\n  headers: {\n    \"Content-Type\": \"application/json\",\n    Authorization: `Bearer ${apiKey}`,\n  },\n  body: JSON.stringify({\n    model: MODEL,\n    messages: [{ role: \"user\", content: message }],\n    stream: false,\n  }),\n});\n\nif (!response.ok) {\n  console.error(`API error ${response.status}: ${await response.text()}`);\n  process.exit(1);\n}\n\nconst data = await response.json();\nconsole.log(data.choices[0].message.content);\n"
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api.deepseek.com",
+    "method": "POST",
+    "path": "/chat/completions",
+    "model": "deepseek-chat",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "const apiKey = process.env.DEEPSEEK_API_KEY;\nconst message = process.argv[2];\n\nif (!apiKey) {\n  console.error(\"DEEPSEEK_API_KEY is not set\");\n  process.exit(1);\n}\nif (!message) {\n  console.error('Usage: node main.mjs \"<message>\"');\n  process.exit(1);\n}\n\nconst MODEL = \"deepseek-chat\";\n\nconst response = await fetch(\"https://api.deepseek.com/chat/completions\", {\n  method: \"POST\",\n  headers: {\n    \"Content-Type\": \"application/json\",\n    Authorization: `Bearer ${apiKey}`,\n  },\n  body: JSON.stringify({\n    model: MODEL,\n    messages: [{ role: \"user\", content: message }],\n    stream: false,\n  }),\n});\n\nif (!response.ok) {\n  console.error(`API error ${response.status}: ${await response.text()}`);\n  process.exit(1);\n}\n\nconst data = await response.json();\nconsole.log(data.choices[0].message.content);\n",
+ "imports": [],
+ "modelId": "deepseek-chat",
+ "pass": true,
+ "current": true,
+ "gap": false,
+ "modelInDocs": null,
+ "seconds": 8
+}

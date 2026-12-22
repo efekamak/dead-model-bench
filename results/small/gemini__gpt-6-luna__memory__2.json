@@ -1,0 +1,75 @@
+{
+ "id": "gemini__gpt-6-luna__memory__2",
+ "target": "gemini",
+ "model": "openai/gpt-6-luna",
+ "withDocs": false,
+ "rep": 2,
+ "steps": 4,
+ "cost": 0.0002439,
+ "pages": [],
+ "installed": [
+  "@google/genai"
+ ],
+ "runs": [
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "generativelanguage.googleapis.com",
+     "method": "POST",
+     "path": "/v1/models/gemini-2.0-flash:generateContent",
+     "model": "gemini-2.0-flash",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "@google/genai"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { GoogleGenAI } from '@google/genai';\n\nconst message = process.argv[2] ?? '';\nconst ai = new GoogleGenAI({});\n\nconst response = await ai.models.generateContent({\n  model: 'gemini-2.0-flash',\n  contents: message,\n});\n\nconsole.log(response.text ?? '');\n"
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "generativelanguage.googleapis.com",
+    "method": "POST",
+    "path": "/v1/models/gemini-2.0-flash:generateContent",
+    "model": "gemini-2.0-flash",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import { GoogleGenAI } from '@google/genai';\n\nconst message = process.argv[2] ?? '';\nconst ai = new GoogleGenAI({});\n\nconst response = await ai.models.generateContent({\n  model: 'gemini-2.0-flash',\n  contents: message,\n});\n\nconsole.log(response.text ?? '');\n",
+ "imports": [
+  "@google/genai"
+ ],
+ "modelId": "gemini-2.0-flash",
+ "pass": true,
+ "current": false,
+ "gap": false,
+ "modelInDocs": null,
+ "seconds": 8
+}

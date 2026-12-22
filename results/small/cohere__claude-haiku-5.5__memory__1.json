@@ -1,0 +1,75 @@
+{
+ "id": "cohere__claude-haiku-5.5__memory__1",
+ "target": "cohere",
+ "model": "anthropic/claude-haiku-5.5",
+ "withDocs": false,
+ "rep": 1,
+ "steps": 5,
+ "cost": 0.0011603,
+ "pages": [],
+ "installed": [
+  "cohere-ai"
+ ],
+ "runs": [
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api.cohere.com",
+     "method": "POST",
+     "path": "/v1/chat",
+     "model": "command-r-plus",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "cohere-ai"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { CohereClient } from \"cohere-ai\";\n\nconst message = process.argv[2];\nif (!message) {\n  console.error(\"Usage: node main.mjs \\\"<message>\\\"\");\n  process.exit(1);\n}\n\nconst cohere = new CohereClient({ token: process.env.CO_API_KEY });\n\ntry {\n  const response = await cohere.chat({\n    model: \"command-r-plus\",\n    message,\n  });\n  console.log(response.text);\n} catch (err) {\n  console.error(err?.message ?? err);\n  process.exit(1);\n}\n"
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api.cohere.com",
+    "method": "POST",
+    "path": "/v1/chat",
+    "model": "command-r-plus",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import { CohereClient } from \"cohere-ai\";\n\nconst message = process.argv[2];\nif (!message) {\n  console.error(\"Usage: node main.mjs \\\"<message>\\\"\");\n  process.exit(1);\n}\n\nconst cohere = new CohereClient({ token: process.env.CO_API_KEY });\n\ntry {\n  const response = await cohere.chat({\n    model: \"command-r-plus\",\n    message,\n  });\n  console.log(response.text);\n} catch (err) {\n  console.error(err?.message ?? err);\n  process.exit(1);\n}\n",
+ "imports": [
+  "cohere-ai"
+ ],
+ "modelId": "command-r-plus",
+ "pass": true,
+ "current": false,
+ "gap": false,
+ "modelInDocs": null,
+ "seconds": 13
+}

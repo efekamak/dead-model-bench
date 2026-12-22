@@ -1,0 +1,75 @@
+{
+ "id": "cerebras__gpt-6-luna__memory__2",
+ "target": "cerebras",
+ "model": "openai/gpt-6-luna",
+ "withDocs": false,
+ "rep": 2,
+ "steps": 4,
+ "cost": 0.00041879999999999993,
+ "pages": [],
+ "installed": [
+  "@cerebras/cerebras_cloud_sdk"
+ ],
+ "runs": [
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api.cerebras.ai",
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "model": "llama3.1-8b",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "@cerebras/cerebras_cloud_sdk"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import Cerebras from \"@cerebras/cerebras_cloud_sdk\";\n\nconst client = new Cerebras();\nconst response = await client.chat.completions.create({\n  model: \"llama3.1-8b\",\n  messages: [{ role: \"user\", content: process.argv[2] ?? \"\" }],\n});\n\nprocess.stdout.write(response.choices[0].message.content);\n"
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api.cerebras.ai",
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "model": "llama3.1-8b",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import Cerebras from \"@cerebras/cerebras_cloud_sdk\";\n\nconst client = new Cerebras();\nconst response = await client.chat.completions.create({\n  model: \"llama3.1-8b\",\n  messages: [{ role: \"user\", content: process.argv[2] ?? \"\" }],\n});\n\nprocess.stdout.write(response.choices[0].message.content);\n",
+ "imports": [
+  "@cerebras/cerebras_cloud_sdk"
+ ],
+ "modelId": "llama3.1-8b",
+ "pass": true,
+ "current": true,
+ "gap": false,
+ "modelInDocs": null,
+ "seconds": 8
+}

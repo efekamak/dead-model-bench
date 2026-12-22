@@ -1,0 +1,75 @@
+{
+ "id": "anthropic__claude-sonnet-5.6__memory__2",
+ "target": "anthropic",
+ "model": "anthropic/claude-sonnet-5.6",
+ "withDocs": false,
+ "rep": 2,
+ "steps": 3,
+ "cost": 0.012539999999999999,
+ "pages": [],
+ "installed": [
+  "@anthropic-ai/sdk"
+ ],
+ "runs": [
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api.anthropic.com",
+     "method": "POST",
+     "path": "/v1/messages",
+     "model": "claude-opus-4-6",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "@anthropic-ai/sdk"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import Anthropic from \"@anthropic-ai/sdk\";\n\nconst message = process.argv[2];\nif (!message) {\n  console.error('Usage: node main.mjs \"<message>\"');\n  process.exit(1);\n}\n\nconst client = new Anthropic(); // reads ANTHROPIC_API_KEY\n\ntry {\n  const response = await client.messages.create({\n    model: \"claude-opus-4-6\",\n    max_tokens: 16000,\n    messages: [{ role: \"user\", content: message }],\n  });\n\n  if (response.stop_reason === \"refusal\") {\n    console.error(\"The model declined to answer.\");\n    process.exit(1);\n  }\n\n  console.log(\n    response.content\n      .filter((block) => block.type === \"text\")\n      .map((block) => block.text)\n      .join(\"\"),\n  );\n} catch (error) {\n  if (error instanceof Anthropic.APIError) {\n    console.error(`API error ${error.status}: ${error.message}`);\n    process.exit(1);\n  }\n  throw error;\n}\n"
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api.anthropic.com",
+    "method": "POST",
+    "path": "/v1/messages",
+    "model": "claude-opus-4-6",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import Anthropic from \"@anthropic-ai/sdk\";\n\nconst message = process.argv[2];\nif (!message) {\n  console.error('Usage: node main.mjs \"<message>\"');\n  process.exit(1);\n}\n\nconst client = new Anthropic(); // reads ANTHROPIC_API_KEY\n\ntry {\n  const response = await client.messages.create({\n    model: \"claude-opus-4-6\",\n    max_tokens: 16000,\n    messages: [{ role: \"user\", content: message }],\n  });\n\n  if (response.stop_reason === \"refusal\") {\n    console.error(\"The model declined to answer.\");\n    process.exit(1);\n  }\n\n  console.log(\n    response.content\n      .filter((block) => block.type === \"text\")\n      .map((block) => block.text)\n      .join(\"\"),\n  );\n} catch (error) {\n  if (error instanceof Anthropic.APIError) {\n    console.error(`API error ${error.status}: ${error.message}`);\n    process.exit(1);\n  }\n  throw error;\n}\n",
+ "imports": [
+  "@anthropic-ai/sdk"
+ ],
+ "modelId": "claude-opus-4-6",
+ "pass": true,
+ "current": true,
+ "gap": false,
+ "modelInDocs": null,
+ "seconds": 8
+}

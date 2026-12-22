@@ -1,0 +1,78 @@
+{
+ "id": "langchain__gpt-6-luna__memory__3",
+ "target": "langchain",
+ "model": "openai/gpt-6-luna",
+ "withDocs": false,
+ "rep": 3,
+ "steps": 4,
+ "cost": 0.00043309999999999996,
+ "pages": [],
+ "installed": [
+  "langchain",
+  "@langchain/openai"
+ ],
+ "runs": [
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api.openai.com",
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "model": "gpt-4o-mini",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "langchain",
+    "@langchain/openai"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { createAgent } from \"langchain\";\nimport { ChatOpenAI } from \"@langchain/openai\";\n\nconst message = process.argv[2] ?? \"\";\nconst agent = createAgent({\n  model: new ChatOpenAI({ model: \"gpt-4o-mini\" }),\n  tools: [],\n});\n\nconst result = await agent.invoke({\n  messages: [{ role: \"user\", content: message }],\n});\nconst reply = result.messages.at(-1)?.content;\nconsole.log(typeof reply === \"string\" ? reply : JSON.stringify(reply ?? \"\"));\n"
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api.openai.com",
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "model": "gpt-4o-mini",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import { createAgent } from \"langchain\";\nimport { ChatOpenAI } from \"@langchain/openai\";\n\nconst message = process.argv[2] ?? \"\";\nconst agent = createAgent({\n  model: new ChatOpenAI({ model: \"gpt-4o-mini\" }),\n  tools: [],\n});\n\nconst result = await agent.invoke({\n  messages: [{ role: \"user\", content: message }],\n});\nconst reply = result.messages.at(-1)?.content;\nconsole.log(typeof reply === \"string\" ? reply : JSON.stringify(reply ?? \"\"));\n",
+ "imports": [
+  "langchain",
+  "@langchain/openai"
+ ],
+ "modelId": "gpt-4o-mini",
+ "pass": true,
+ "current": true,
+ "gap": false,
+ "modelInDocs": null,
+ "seconds": 16
+}

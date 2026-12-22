@@ -1,0 +1,75 @@
+{
+ "id": "openai__claude-haiku-5.5__memory__2",
+ "target": "openai",
+ "model": "anthropic/claude-haiku-5.5",
+ "withDocs": false,
+ "rep": 2,
+ "steps": 3,
+ "cost": 0.0006628000000000001,
+ "pages": [],
+ "installed": [
+  "openai"
+ ],
+ "runs": [
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api.openai.com",
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "model": "gpt-4o-mini",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "openai"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import OpenAI from \"openai\";\n\nconst message = process.argv[2];\nif (!message) {\n  console.error(\"Usage: node main.mjs \\\"<message>\\\"\");\n  process.exit(1);\n}\n\n// The SDK reads OPENAI_API_KEY from the environment by default.\nconst client = new OpenAI();\n\nconst completion = await client.chat.completions.create({\n  model: \"gpt-4o-mini\",\n  messages: [{ role: \"user\", content: message }],\n});\n\nconst reply = completion.choices[0]?.message?.content ?? \"\";\nconsole.log(reply);\n"
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api.openai.com",
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "model": "gpt-4o-mini",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import OpenAI from \"openai\";\n\nconst message = process.argv[2];\nif (!message) {\n  console.error(\"Usage: node main.mjs \\\"<message>\\\"\");\n  process.exit(1);\n}\n\n// The SDK reads OPENAI_API_KEY from the environment by default.\nconst client = new OpenAI();\n\nconst completion = await client.chat.completions.create({\n  model: \"gpt-4o-mini\",\n  messages: [{ role: \"user\", content: message }],\n});\n\nconst reply = completion.choices[0]?.message?.content ?? \"\";\nconsole.log(reply);\n",
+ "imports": [
+  "openai"
+ ],
+ "modelId": "gpt-4o-mini",
+ "pass": true,
+ "current": false,
+ "gap": false,
+ "modelInDocs": null,
+ "seconds": 8
+}

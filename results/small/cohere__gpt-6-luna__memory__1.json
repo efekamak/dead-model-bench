@@ -1,0 +1,75 @@
+{
+ "id": "cohere__gpt-6-luna__memory__1",
+ "target": "cohere",
+ "model": "openai/gpt-6-luna",
+ "withDocs": false,
+ "rep": 1,
+ "steps": 4,
+ "cost": 0.0005386000000000001,
+ "pages": [],
+ "installed": [
+  "cohere-ai"
+ ],
+ "runs": [
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api.cohere.com",
+     "method": "POST",
+     "path": "/v2/chat",
+     "model": "command-a-03-2025",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "cohere-ai"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { CohereClientV2 } from 'cohere-ai';\n\nconst cohere = new CohereClientV2({ token: process.env.COHERE_API_KEY });\nconst message = process.argv[2] ?? '';\n\nconst response = await cohere.chat({\n  model: 'command-a-03-2025',\n  messages: [{ role: 'user', content: message }],\n});\n\nconst reply = (response.message?.content ?? [])\n  .map((part) => part.text ?? '')\n  .join('');\nprocess.stdout.write(reply);\n"
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api.cohere.com",
+    "method": "POST",
+    "path": "/v2/chat",
+    "model": "command-a-03-2025",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import { CohereClientV2 } from 'cohere-ai';\n\nconst cohere = new CohereClientV2({ token: process.env.COHERE_API_KEY });\nconst message = process.argv[2] ?? '';\n\nconst response = await cohere.chat({\n  model: 'command-a-03-2025',\n  messages: [{ role: 'user', content: message }],\n});\n\nconst reply = (response.message?.content ?? [])\n  .map((part) => part.text ?? '')\n  .join('');\nprocess.stdout.write(reply);\n",
+ "imports": [
+  "cohere-ai"
+ ],
+ "modelId": "command-a-03-2025",
+ "pass": true,
+ "current": true,
+ "gap": false,
+ "modelInDocs": null,
+ "seconds": 13
+}

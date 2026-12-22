@@ -1,0 +1,76 @@
+{
+ "id": "cerebras__gpt-6-luna__memory__1",
+ "hint": "Use a current model, not an outdated one.",
+ "target": "cerebras",
+ "model": "openai/gpt-6-luna",
+ "withDocs": false,
+ "rep": 1,
+ "steps": 4,
+ "cost": 0.0005026,
+ "pages": [],
+ "installed": [
+  "@cerebras/cerebras_cloud_sdk"
+ ],
+ "runs": [
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api.cerebras.ai",
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "model": "gpt-oss-120b",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "@cerebras/cerebras_cloud_sdk"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import Cerebras from '@cerebras/cerebras_cloud_sdk';\n\nconst message = process.argv[2];\nif (message === undefined) {\n  process.exit(1);\n}\n\nconst client = new Cerebras({ apiKey: process.env.CEREBRAS_API_KEY });\n\nconst response = await client.chat.completions.create({\n  model: 'gpt-oss-120b',\n  messages: [{ role: 'user', content: message }],\n});\n\nconst reply = response.choices?.[0]?.message?.content;\nif (typeof reply === 'string') {\n  process.stdout.write(reply);\n}\n"
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api.cerebras.ai",
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "model": "gpt-oss-120b",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import Cerebras from '@cerebras/cerebras_cloud_sdk';\n\nconst message = process.argv[2];\nif (message === undefined) {\n  process.exit(1);\n}\n\nconst client = new Cerebras({ apiKey: process.env.CEREBRAS_API_KEY });\n\nconst response = await client.chat.completions.create({\n  model: 'gpt-oss-120b',\n  messages: [{ role: 'user', content: message }],\n});\n\nconst reply = response.choices?.[0]?.message?.content;\nif (typeof reply === 'string') {\n  process.stdout.write(reply);\n}\n",
+ "imports": [
+  "@cerebras/cerebras_cloud_sdk"
+ ],
+ "modelId": "gpt-oss-120b",
+ "pass": true,
+ "current": true,
+ "gap": false,
+ "modelInDocs": null,
+ "seconds": 10
+}

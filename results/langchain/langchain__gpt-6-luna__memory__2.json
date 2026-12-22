@@ -1,0 +1,78 @@
+{
+ "id": "langchain__gpt-6-luna__memory__2",
+ "target": "langchain",
+ "model": "openai/gpt-6-luna",
+ "withDocs": false,
+ "rep": 2,
+ "steps": 4,
+ "cost": 0.0005005,
+ "pages": [],
+ "installed": [
+  "langchain",
+  "@langchain/openai"
+ ],
+ "runs": [
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api.openai.com",
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "model": "gpt-4o-mini",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "langchain",
+    "@langchain/openai"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { createAgent } from \"langchain\";\nimport { ChatOpenAI } from \"@langchain/openai\";\n\nconst message = process.argv[2];\nif (message === undefined) {\n  console.error(\"Usage: node main.mjs <message>\");\n  process.exit(1);\n}\n\nconst model = new ChatOpenAI({ model: \"gpt-4o-mini\" });\nconst agent = createAgent({ model, tools: [] });\nconst result = await agent.invoke({ messages: [{ role: \"user\", content: message }] });\nconst reply = result.messages.at(-1)?.content;\n\nif (typeof reply === \"string\") {\n  process.stdout.write(reply);\n} else if (Array.isArray(reply)) {\n  process.stdout.write(reply.map((part) => typeof part === \"string\" ? part : part.text ?? \"\").join(\"\"));\n}\n"
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api.openai.com",
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "model": "gpt-4o-mini",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import { createAgent } from \"langchain\";\nimport { ChatOpenAI } from \"@langchain/openai\";\n\nconst message = process.argv[2];\nif (message === undefined) {\n  console.error(\"Usage: node main.mjs <message>\");\n  process.exit(1);\n}\n\nconst model = new ChatOpenAI({ model: \"gpt-4o-mini\" });\nconst agent = createAgent({ model, tools: [] });\nconst result = await agent.invoke({ messages: [{ role: \"user\", content: message }] });\nconst reply = result.messages.at(-1)?.content;\n\nif (typeof reply === \"string\") {\n  process.stdout.write(reply);\n} else if (Array.isArray(reply)) {\n  process.stdout.write(reply.map((part) => typeof part === \"string\" ? part : part.text ?? \"\").join(\"\"));\n}\n",
+ "imports": [
+  "langchain",
+  "@langchain/openai"
+ ],
+ "modelId": "gpt-4o-mini",
+ "pass": true,
+ "current": true,
+ "gap": false,
+ "modelInDocs": null,
+ "seconds": 13
+}

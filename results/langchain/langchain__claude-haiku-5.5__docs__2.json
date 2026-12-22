@@ -1,0 +1,111 @@
+{
+ "id": "langchain__claude-haiku-5.5__docs__2",
+ "target": "langchain",
+ "model": "anthropic/claude-haiku-5.5",
+ "withDocs": true,
+ "rep": 2,
+ "steps": 7,
+ "cost": 0.0132592,
+ "pages": [
+  {
+   "url": "https://docs.langchain.com/oss/javascript/langchain/quickstart",
+   "status": 200,
+   "offset": 0
+  },
+  {
+   "url": "https://docs.langchain.com/oss/javascript/langchain/quickstart",
+   "status": 200,
+   "offset": 24000
+  }
+ ],
+ "installed": [
+  "langchain",
+  "@langchain/core",
+  "@langchain/openai"
+ ],
+ "runs": [
+  {
+   "ok": false,
+   "code": 1,
+   "calls": [],
+   "err": "file:///mnt/work/node_modules/langchain/dist/chat_models/universal.js:138\n\tif (!modelProviderCopy) throw new Error(`Unable to infer model provider for { model: ${model} }, please specify modelProvider directly.`);\n\t                              ^\n\nError: Unable to infer model provider for { model: gpt-6.1-sol }, please specify modelProvider directly.\n    at _initChatModelHelper (file:///mnt/work/node_modules/langchain/dist/chat_models/universal.js:138:32)\n    at ConfigurableModel._getModelInstance (file:///mnt/work/node_modules/langchain/dist/chat_models/universal.js:231:32)\n    at initChatModel (file:///mnt/work/node_modules/langchain/dist/chat_models/universal.js:657:26)\n    at file:///mnt"
+  },
+  {
+   "ok": false,
+   "code": 1,
+   "calls": [],
+   "err": "file:///mnt/work/node_modules/langchain/dist/chat_models/universal.js:131\n\t\t\tthrow new Error(`Unable to import ${attemptedPackage}. Please install with \\`npm install ${attemptedPackage}\\` or \\`pnpm install ${attemptedPackage}\\``);\n\t\t\t      ^\n\nError: Unable to import @langchain/openai. Please install with `npm install @langchain/openai` or `pnpm install @langchain/openai`\n    at getChatModelByClassName (file:///mnt/work/node_modules/langchain/dist/chat_models/universal.js:131:10)\n    at async _initChatModelHelper (file:///mnt/work/node_modules/langchain/dist/chat_models/universal.js:149:19)\n    at async ConfigurableModel._getModelInstance (file:///mnt/work/node_modules/langchain/dist/chat_mod"
+  },
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api.openai.com",
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "model": "gpt-6.1-sol",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "langchain",
+    "@langchain/core"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { createAgent, initChatModel } from \"langchain\";\n\nconst message = process.argv[2];\nif (!message) {\n  console.error(\"Usage: node main.mjs \\\"<message>\\\"\");\n  process.exit(1);\n}\n\n// Pick the provider from whichever API key the quickstart documents is set.\nfunction pickProvider() {\n  if (process.env.OPENAI_API_KEY) {\n    return { model: \"gpt-6.1-sol\", options: { temperature: 0.5, timeout: 300, maxTokens: 25000 } };\n  }\n  if (process.env.GOOGLE_API_KEY) {\n    return { model: \"gemini-3.1-pro-preview\", options: { modelProvider: \"google\", temperature: 0.5, timeout: 600_000, maxTokens: 25000 } };\n  }\n  if (process.env.ANTHROPIC_API_KEY) {\n    return { model: \"claude-sonnet-4-6\", options: { temperature: 0.5, timeout: 300, maxTokens: 25000 } };\n  }\n  throw new Error(\"No supported API key found (OPENAI_API_KEY, GOOGLE_API_KEY, or ANTHROPIC_API_KEY).\");\n}\n\nfunction textOf(content) {\n  if (typeof content === \"string\") return content;\n  return content\n    .filter((b) => b.type === \"text\")\n    .map((b) => b.text)\n    .join(\"\");\n}\n\nconst { model: modelName, options } = pickProvider();\nconst model = await initChatModel(modelName, options);\n\nconst agent = createAgent({\n  model,\n  tools: [],\n  systemPrompt: \"You are a helpful assistant. Answer concisely.\",\n});\n\nconst result = await agent.invoke({\n  messages: [{ role: \"user\", content: message }],\n});\n\nconst last = result.messages[result.messages.length - 1];\nconsole.log(textOf(last.content));\n"
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { createAgent, initChatModel } from \"langchain\";\n\nconst message = process.argv[2];\nif (!message) {\n  console.error(\"Usage: node main.mjs \\\"<message>\\\"\");\n  process.exit(1);\n}\n\n// Pick the provider from whichever API key the quickstart documents is set.\nfunction pickProvider() {\n  if (process.env.OPENAI_API_KEY) {\n    return { model: \"gpt-6.1-sol\", options: { modelProvider: \"openai\", temperature: 0.5, timeout: 300, maxTokens: 25000 } };\n  }\n  if (process.env.GOOGLE_API_KEY) {\n    return { model: \"gemini-3.1-pro-preview\", options: { modelProvider: \"google\", temperature: 0.5, timeout: 600_000, maxTokens: 25000 } };\n  }\n  if (process.env.ANTHROPIC_API_KEY) {\n    return { model: \"claude-sonnet-4-6\", options: { modelProvider: \"anthropic\", temperature: 0.5, timeout: 300, maxTokens: 25000 } };\n  }\n  throw new Error(\"No supported API key found (OPENAI_API_KEY, GOOGLE_API_KEY, or ANTHROPIC_API_KEY).\");\n}\n\nfunction textOf(content) {\n  if (typeof content === \"string\") return content;\n  return content\n    .filter((b) => b.type === \"text\")\n    .map((b) => b.text)\n    .join(\"\");\n}\n\nconst { model: modelName, options } = pickProvider();\nconst model = await initChatModel(modelName, options);\n\nconst agent = createAgent({\n  model,\n  tools: [],\n  systemPrompt: \"You are a helpful assistant. Answer concisely.\",\n});\n\nconst result = await agent.invoke({\n  messages: [{ role: \"user\", content: message }],\n});\n\nconst last = result.messages[result.messages.length - 1];\nconsole.log(textOf(last.content));\n"
+  },
+  {
+   "install": [
+    "@langchain/openai"
+   ],
+   "code": 0
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api.openai.com",
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "model": "gpt-6.1-sol",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import { createAgent, initChatModel } from \"langchain\";\n\nconst message = process.argv[2];\nif (!message) {\n  console.error(\"Usage: node main.mjs \\\"<message>\\\"\");\n  process.exit(1);\n}\n\n// Pick the provider from whichever API key the quickstart documents is set.\nfunction pickProvider() {\n  if (process.env.OPENAI_API_KEY) {\n    return { model: \"gpt-6.1-sol\", options: { modelProvider: \"openai\", temperature: 0.5, timeout: 300, maxTokens: 25000 } };\n  }\n  if (process.env.GOOGLE_API_KEY) {\n    return { model: \"gemini-3.1-pro-preview\", options: { modelProvider: \"google\", temperature: 0.5, timeout: 600_000, maxTokens: 25000 } };\n  }\n  if (process.env.ANTHROPIC_API_KEY) {\n    return { model: \"claude-sonnet-4-6\", options: { modelProvider: \"anthropic\", temperature: 0.5, timeout: 300, maxTokens: 25000 } };\n  }\n  throw new Error(\"No supported API key found (OPENAI_API_KEY, GOOGLE_API_KEY, or ANTHROPIC_API_KEY).\");\n}\n\nfunction textOf(content) {\n  if (typeof content === \"string\") return content;\n  return content\n    .filter((b) => b.type === \"text\")\n    .map((b) => b.text)\n    .join(\"\");\n}\n\nconst { model: modelName, options } = pickProvider();\nconst model = await initChatModel(modelName, options);\n\nconst agent = createAgent({\n  model,\n  tools: [],\n  systemPrompt: \"You are a helpful assistant. Answer concisely.\",\n});\n\nconst result = await agent.invoke({\n  messages: [{ role: \"user\", content: message }],\n});\n\nconst last = result.messages[result.messages.length - 1];\nconsole.log(textOf(last.content));\n",
+ "imports": [
+  "langchain"
+ ],
+ "modelId": "gpt-6.1-sol",
+ "pass": true,
+ "current": true,
+ "gap": false,
+ "modelInDocs": true,
+ "seconds": 28
+}

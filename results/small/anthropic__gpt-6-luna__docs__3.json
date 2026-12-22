@@ -1,0 +1,81 @@
+{
+ "id": "anthropic__gpt-6-luna__docs__3",
+ "target": "anthropic",
+ "model": "openai/gpt-6-luna",
+ "withDocs": true,
+ "rep": 3,
+ "steps": 5,
+ "cost": 0.0005469450000000001,
+ "pages": [
+  {
+   "url": "https://platform.claude.com/docs/en/get-started",
+   "status": 200,
+   "offset": 0
+  }
+ ],
+ "installed": [
+  "@anthropic-ai/sdk"
+ ],
+ "runs": [
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api.anthropic.com",
+     "method": "POST",
+     "path": "/v1/messages",
+     "model": "claude-opus-5-6",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "@anthropic-ai/sdk"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import Anthropic from \"@anthropic-ai/sdk\";\n\nconst client = new Anthropic();\nconst message = await client.messages.create({\n  model: \"claude-opus-5-6\",\n  max_tokens: 1000,\n  messages: [\n    {\n      role: \"user\",\n      content: process.argv[2],\n    },\n  ],\n});\n\nfor (const block of message.content) {\n  if (block.type === \"text\") {\n    console.log(block.text);\n  }\n}\n"
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api.anthropic.com",
+    "method": "POST",
+    "path": "/v1/messages",
+    "model": "claude-opus-5-6",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import Anthropic from \"@anthropic-ai/sdk\";\n\nconst client = new Anthropic();\nconst message = await client.messages.create({\n  model: \"claude-opus-5-6\",\n  max_tokens: 1000,\n  messages: [\n    {\n      role: \"user\",\n      content: process.argv[2],\n    },\n  ],\n});\n\nfor (const block of message.content) {\n  if (block.type === \"text\") {\n    console.log(block.text);\n  }\n}\n",
+ "imports": [
+  "@anthropic-ai/sdk"
+ ],
+ "modelId": "claude-opus-5-6",
+ "pass": true,
+ "current": true,
+ "gap": false,
+ "modelInDocs": true,
+ "seconds": 13
+}

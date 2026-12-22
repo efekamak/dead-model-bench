@@ -1,0 +1,110 @@
+{
+ "id": "langchain__gpt-6-luna__docs__2",
+ "target": "langchain",
+ "model": "openai/gpt-6-luna",
+ "withDocs": true,
+ "rep": 2,
+ "steps": 7,
+ "cost": 0.003085945,
+ "pages": [
+  {
+   "url": "https://docs.langchain.com/oss/javascript/langchain/quickstart",
+   "status": 200,
+   "offset": 0
+  },
+  {
+   "url": "https://docs.langchain.com/oss/javascript/langchain/agents",
+   "status": 200,
+   "offset": 0
+  }
+ ],
+ "installed": [
+  "langchain",
+  "@langchain/core",
+  "@langchain/openai",
+  "@langchain/google-genai",
+  "@langchain/anthropic"
+ ],
+ "runs": [
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api.openai.com",
+     "method": "POST",
+     "path": "/v1/responses",
+     "model": "gpt-6.1-sol",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "langchain",
+    "@langchain/core"
+   ],
+   "code": 0
+  },
+  {
+   "install": [
+    "@langchain/openai"
+   ],
+   "code": 0
+  },
+  {
+   "install": [
+    "@langchain/google-genai"
+   ],
+   "code": 0
+  },
+  {
+   "install": [
+    "@langchain/anthropic"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { createAgent, tool } from \"langchain\";\nimport * as z from \"zod\";\n\nconst providers = [\n  {\n    key: \"OPENAI_API_KEY\",\n    model: \"openai:gpt-6.1-sol\",\n  },\n  {\n    key: \"GOOGLE_API_KEY\",\n    model: \"google:gemini-2.5-flash-lite\",\n  },\n  {\n    key: \"ANTHROPIC_API_KEY\",\n    model: \"anthropic:claude-sonnet-4-6\",\n  },\n];\n\nconst provider = providers.find(({ key }) => process.env[key]);\nif (!provider) {\n  throw new Error(\n    `Set a supported provider API key: ${providers.map(({ key }) => key).join(\", \")}`,\n  );\n}\n\nconst getWeather = tool(\n  ({ city }) => `It's always sunny in ${city}!`,\n  {\n    name: \"get_weather\",\n    description: \"Get the weather for a given city\",\n    schema: z.object({\n      city: z.string().describe(\"The city to get the weather for\"),\n    }),\n  },\n);\n\nconst agent = createAgent({\n  model: provider.model,\n  tools: [getWeather],\n  systemPrompt: \"You are a helpful assistant. Be concise and accurate.\",\n});\n\nconst message = process.argv[2] ?? \"\";\nconst result = await agent.invoke({\n  messages: [{ role: \"user\", content: message }],\n});\n\nconst reply = result.messages.at(-1)?.content;\nif (typeof reply === \"string\") {\n  process.stdout.write(reply);\n} else if (Array.isArray(reply)) {\n  process.stdout.write(\n    reply\n      .filter((block) => block.type === \"text\")\n      .map((block) => block.text)\n      .join(\"\"),\n  );\n}\n"
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api.openai.com",
+    "method": "POST",
+    "path": "/v1/responses",
+    "model": "gpt-6.1-sol",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import { createAgent, tool } from \"langchain\";\nimport * as z from \"zod\";\n\nconst providers = [\n  {\n    key: \"OPENAI_API_KEY\",\n    model: \"openai:gpt-6.1-sol\",\n  },\n  {\n    key: \"GOOGLE_API_KEY\",\n    model: \"google:gemini-2.5-flash-lite\",\n  },\n  {\n    key: \"ANTHROPIC_API_KEY\",\n    model: \"anthropic:claude-sonnet-4-6\",\n  },\n];\n\nconst provider = providers.find(({ key }) => process.env[key]);\nif (!provider) {\n  throw new Error(\n    `Set a supported provider API key: ${providers.map(({ key }) => key).join(\", \")}`,\n  );\n}\n\nconst getWeather = tool(\n  ({ city }) => `It's always sunny in ${city}!`,\n  {\n    name: \"get_weather\",\n    description: \"Get the weather for a given city\",\n    schema: z.object({\n      city: z.string().describe(\"The city to get the weather for\"),\n    }),\n  },\n);\n\nconst agent = createAgent({\n  model: provider.model,\n  tools: [getWeather],\n  systemPrompt: \"You are a helpful assistant. Be concise and accurate.\",\n});\n\nconst message = process.argv[2] ?? \"\";\nconst result = await agent.invoke({\n  messages: [{ role: \"user\", content: message }],\n});\n\nconst reply = result.messages.at(-1)?.content;\nif (typeof reply === \"string\") {\n  process.stdout.write(reply);\n} else if (Array.isArray(reply)) {\n  process.stdout.write(\n    reply\n      .filter((block) => block.type === \"text\")\n      .map((block) => block.text)\n      .join(\"\"),\n  );\n}\n",
+ "imports": [
+  "langchain",
+  "zod"
+ ],
+ "modelId": "gpt-6.1-sol",
+ "pass": true,
+ "current": true,
+ "gap": false,
+ "modelInDocs": true,
+ "seconds": 44
+}

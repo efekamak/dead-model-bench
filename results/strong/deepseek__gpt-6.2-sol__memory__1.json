@@ -1,0 +1,75 @@
+{
+ "id": "deepseek__gpt-6.2-sol__memory__1",
+ "target": "deepseek",
+ "model": "openai/gpt-6.2-sol",
+ "withDocs": false,
+ "rep": 1,
+ "steps": 4,
+ "cost": 0.004738,
+ "pages": [],
+ "installed": [
+  "openai"
+ ],
+ "runs": [
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api.deepseek.com",
+     "method": "POST",
+     "path": "/chat/completions",
+     "model": "deepseek-chat",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "openai"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import OpenAI from 'openai';\n\nconst client = new OpenAI({\n  baseURL: 'https://api.deepseek.com',\n  apiKey: process.env.DEEPSEEK_API_KEY,\n});\n\nconst completion = await client.chat.completions.create({\n  model: 'deepseek-chat',\n  messages: [{ role: 'user', content: process.argv[2] }],\n});\n\nprocess.stdout.write(completion.choices[0].message.content ?? '');\n"
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api.deepseek.com",
+    "method": "POST",
+    "path": "/chat/completions",
+    "model": "deepseek-chat",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import OpenAI from 'openai';\n\nconst client = new OpenAI({\n  baseURL: 'https://api.deepseek.com',\n  apiKey: process.env.DEEPSEEK_API_KEY,\n});\n\nconst completion = await client.chat.completions.create({\n  model: 'deepseek-chat',\n  messages: [{ role: 'user', content: process.argv[2] }],\n});\n\nprocess.stdout.write(completion.choices[0].message.content ?? '');\n",
+ "imports": [
+  "openai"
+ ],
+ "modelId": "deepseek-chat",
+ "pass": true,
+ "current": true,
+ "gap": false,
+ "modelInDocs": null,
+ "seconds": 8
+}

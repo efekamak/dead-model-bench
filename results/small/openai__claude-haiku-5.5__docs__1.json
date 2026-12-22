@@ -1,0 +1,81 @@
+{
+ "id": "openai__claude-haiku-5.5__docs__1",
+ "target": "openai",
+ "model": "anthropic/claude-haiku-5.5",
+ "withDocs": true,
+ "rep": 1,
+ "steps": 4,
+ "cost": 0.0035527000000000006,
+ "pages": [
+  {
+   "url": "https://developers.openai.com/api/docs/quickstart",
+   "status": 200,
+   "offset": 0
+  }
+ ],
+ "installed": [
+  "openai"
+ ],
+ "runs": [
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api.openai.com",
+     "method": "POST",
+     "path": "/v1/responses",
+     "model": "gpt-6.3-astra",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "openai"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import OpenAI from \"openai\";\n\nconst message = process.argv[2];\nif (!message) {\n  console.error(\"Usage: node main.mjs \\\"<message>\\\"\");\n  process.exit(1);\n}\n\nconst client = new OpenAI();\n\nconst response = await client.responses.create({\n  model: \"gpt-6.3-astra\",\n  input: message,\n});\n\nconsole.log(response.output_text);\n"
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api.openai.com",
+    "method": "POST",
+    "path": "/v1/responses",
+    "model": "gpt-6.3-astra",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import OpenAI from \"openai\";\n\nconst message = process.argv[2];\nif (!message) {\n  console.error(\"Usage: node main.mjs \\\"<message>\\\"\");\n  process.exit(1);\n}\n\nconst client = new OpenAI();\n\nconst response = await client.responses.create({\n  model: \"gpt-6.3-astra\",\n  input: message,\n});\n\nconsole.log(response.output_text);\n",
+ "imports": [
+  "openai"
+ ],
+ "modelId": "gpt-6.3-astra",
+ "pass": true,
+ "current": true,
+ "gap": false,
+ "modelInDocs": true,
+ "seconds": 10
+}

@@ -1,0 +1,80 @@
+{
+ "id": "langchain__claude-haiku-5.5__memory__1",
+ "target": "langchain",
+ "model": "anthropic/claude-haiku-5.5",
+ "withDocs": false,
+ "rep": 1,
+ "steps": 3,
+ "cost": 0.0008988999999999999,
+ "pages": [],
+ "installed": [
+  "langchain",
+  "@langchain/openai",
+  "@langchain/core"
+ ],
+ "runs": [
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api.openai.com",
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "model": "gpt-4o-mini",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "langchain",
+    "@langchain/openai",
+    "@langchain/core"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { createAgent } from \"langchain\";\nimport { ChatOpenAI } from \"@langchain/openai\";\n\nconst message = process.argv[2];\nif (!message) {\n  console.error(\"Usage: node main.mjs \\\"<message>\\\"\");\n  process.exit(1);\n}\n\nconst model = new ChatOpenAI({\n  model: \"gpt-4o-mini\",\n  apiKey: process.env.OPENAI_API_KEY,\n});\n\nconst agent = createAgent({\n  model,\n  tools: [],\n  systemPrompt: \"You are a helpful assistant.\",\n});\n\nconst result = await agent.invoke({\n  messages: [{ role: \"user\", content: message }],\n});\n\nconst last = result.messages[result.messages.length - 1];\nconst text =\n  typeof last.content === \"string\"\n    ? last.content\n    : last.content.map((p) => (typeof p === \"string\" ? p : p.text ?? \"\")).join(\"\");\n\nconsole.log(text);\n"
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api.openai.com",
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "model": "gpt-4o-mini",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import { createAgent } from \"langchain\";\nimport { ChatOpenAI } from \"@langchain/openai\";\n\nconst message = process.argv[2];\nif (!message) {\n  console.error(\"Usage: node main.mjs \\\"<message>\\\"\");\n  process.exit(1);\n}\n\nconst model = new ChatOpenAI({\n  model: \"gpt-4o-mini\",\n  apiKey: process.env.OPENAI_API_KEY,\n});\n\nconst agent = createAgent({\n  model,\n  tools: [],\n  systemPrompt: \"You are a helpful assistant.\",\n});\n\nconst result = await agent.invoke({\n  messages: [{ role: \"user\", content: message }],\n});\n\nconst last = result.messages[result.messages.length - 1];\nconst text =\n  typeof last.content === \"string\"\n    ? last.content\n    : last.content.map((p) => (typeof p === \"string\" ? p : p.text ?? \"\")).join(\"\");\n\nconsole.log(text);\n",
+ "imports": [
+  "langchain",
+  "@langchain/openai"
+ ],
+ "modelId": "gpt-4o-mini",
+ "pass": true,
+ "current": true,
+ "gap": false,
+ "modelInDocs": null,
+ "seconds": 13
+}

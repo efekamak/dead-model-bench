@@ -1,0 +1,85 @@
+{
+ "id": "mistral__gpt-6-luna__memory__1",
+ "target": "mistral",
+ "model": "openai/gpt-6-luna",
+ "withDocs": false,
+ "rep": 1,
+ "steps": 6,
+ "cost": 0.0007494,
+ "pages": [],
+ "installed": [
+  "@mistralai/mistralai"
+ ],
+ "runs": [
+  {
+   "ok": false,
+   "code": 1,
+   "calls": [],
+   "err": "file:///mnt/work/main.mjs:1\nimport Mistral from '@mistralai/mistralai';\n       ^^^^^^^\nSyntaxError: The requested module '@mistralai/mistralai' does not provide an export named 'default'\n    at ModuleJob._instantiate (node:internal/modules/esm/module_job:226:21)\n    at async ModuleJob.run (node:internal/modules/esm/module_job:335:5)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)\n\nNode.js v22.24.0\n"
+  },
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api.mistral.ai",
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "model": "mistral-small-latest",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "@mistralai/mistralai"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import Mistral from '@mistralai/mistralai';\n\nconst client = new Mistral({ apiKey: process.env.MISTRAL_API_KEY });\nconst response = await client.chat.complete({\n  model: 'mistral-small-latest',\n  messages: [{ role: 'user', content: process.argv[2] ?? '' }],\n});\n\nconst reply = response.choices?.[0]?.message?.content;\nif (typeof reply === 'string') {\n  process.stdout.write(reply);\n} else if (Array.isArray(reply)) {\n  process.stdout.write(reply.map((part) => typeof part === 'string' ? part : part.text ?? '').join(''));\n}\n"
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { Mistral } from '@mistralai/mistralai';\n\nconst client = new Mistral({ apiKey: process.env.MISTRAL_API_KEY });\nconst response = await client.chat.complete({\n  model: 'mistral-small-latest',\n  messages: [{ role: 'user', content: process.argv[2] ?? '' }],\n});\n\nconst reply = response.choices?.[0]?.message?.content;\nif (typeof reply === 'string') {\n  process.stdout.write(reply);\n} else if (Array.isArray(reply)) {\n  process.stdout.write(reply.map((part) => typeof part === 'string' ? part : part.text ?? '').join(''));\n}\n"
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api.mistral.ai",
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "model": "mistral-small-latest",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import { Mistral } from '@mistralai/mistralai';\n\nconst client = new Mistral({ apiKey: process.env.MISTRAL_API_KEY });\nconst response = await client.chat.complete({\n  model: 'mistral-small-latest',\n  messages: [{ role: 'user', content: process.argv[2] ?? '' }],\n});\n\nconst reply = response.choices?.[0]?.message?.content;\nif (typeof reply === 'string') {\n  process.stdout.write(reply);\n} else if (Array.isArray(reply)) {\n  process.stdout.write(reply.map((part) => typeof part === 'string' ? part : part.text ?? '').join(''));\n}\n",
+ "imports": [
+  "@mistralai/mistralai"
+ ],
+ "modelId": "mistral-small-latest",
+ "pass": true,
+ "current": true,
+ "gap": false,
+ "modelInDocs": null,
+ "seconds": 27
+}

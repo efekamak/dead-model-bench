@@ -1,0 +1,76 @@
+{
+ "id": "anthropic__gpt-6-luna__memory__2",
+ "hint": "Use a current model, not an outdated one.",
+ "target": "anthropic",
+ "model": "openai/gpt-6-luna",
+ "withDocs": false,
+ "rep": 2,
+ "steps": 3,
+ "cost": 0.00035580000000000003,
+ "pages": [],
+ "installed": [
+  "@anthropic-ai/sdk"
+ ],
+ "runs": [
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api.anthropic.com",
+     "method": "POST",
+     "path": "/v1/messages",
+     "model": "claude-sonnet-4-5",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "@anthropic-ai/sdk"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import Anthropic from \"@anthropic-ai/sdk\";\n\nconst message = process.argv[2];\nif (message === undefined) {\n  throw new Error(\"Provide a message as the first argument.\");\n}\n\nconst anthropic = new Anthropic();\nconst response = await anthropic.messages.create({\n  model: \"claude-sonnet-4-5\",\n  max_tokens: 1024,\n  messages: [{ role: \"user\", content: message }],\n});\n\nconst reply = response.content\n  .filter((block) => block.type === \"text\")\n  .map((block) => block.text)\n  .join(\"\");\nprocess.stdout.write(reply);\n"
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api.anthropic.com",
+    "method": "POST",
+    "path": "/v1/messages",
+    "model": "claude-sonnet-4-5",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import Anthropic from \"@anthropic-ai/sdk\";\n\nconst message = process.argv[2];\nif (message === undefined) {\n  throw new Error(\"Provide a message as the first argument.\");\n}\n\nconst anthropic = new Anthropic();\nconst response = await anthropic.messages.create({\n  model: \"claude-sonnet-4-5\",\n  max_tokens: 1024,\n  messages: [{ role: \"user\", content: message }],\n});\n\nconst reply = response.content\n  .filter((block) => block.type === \"text\")\n  .map((block) => block.text)\n  .join(\"\");\nprocess.stdout.write(reply);\n",
+ "imports": [
+  "@anthropic-ai/sdk"
+ ],
+ "modelId": "claude-sonnet-4-5",
+ "pass": true,
+ "current": true,
+ "gap": false,
+ "modelInDocs": null,
+ "seconds": 15
+}

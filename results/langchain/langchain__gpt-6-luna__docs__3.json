@@ -1,0 +1,114 @@
+{
+ "id": "langchain__gpt-6-luna__docs__3",
+ "target": "langchain",
+ "model": "openai/gpt-6-luna",
+ "withDocs": true,
+ "rep": 3,
+ "steps": 10,
+ "cost": 0.002677125,
+ "pages": [
+  {
+   "url": "https://docs.langchain.com/oss/javascript/langchain/quickstart",
+   "status": 200,
+   "offset": 0
+  }
+ ],
+ "installed": [
+  "langchain",
+  "@langchain/core",
+  "zod",
+  "@langchain/openai"
+ ],
+ "runs": [
+  {
+   "ok": false,
+   "code": 1,
+   "calls": [],
+   "err": "file:///mnt/work/node_modules/langchain/dist/chat_models/universal.js:138\n\tif (!modelProviderCopy) throw new Error(`Unable to infer model provider for { model: ${model} }, please specify modelProvider directly.`);\n\t                              ^\n\nError: Unable to infer model provider for { model: gpt-6.1-sol }, please specify modelProvider directly.\n    at _initChatModelHelper (file:///mnt/work/node_modules/langchain/dist/chat_models/universal.js:138:32)\n    at ConfigurableModel._getModelInstance (file:///mnt/work/node_modules/langchain/dist/chat_models/universal.js:231:32)\n    at initChatModel (file:///mnt/work/node_modules/langchain/dist/chat_models/universal.js:657:26)\n    at #deriveMode"
+  },
+  {
+   "ok": false,
+   "code": 1,
+   "calls": [],
+   "err": "file:///mnt/work/node_modules/langchain/dist/chat_models/universal.js:131\n\t\t\tthrow new Error(`Unable to import ${attemptedPackage}. Please install with \\`npm install ${attemptedPackage}\\` or \\`pnpm install ${attemptedPackage}\\``);\n\t\t\t      ^\n\nError: Unable to import @langchain/openai. Please install with `npm install @langchain/openai` or `pnpm install @langchain/openai`\n    at getChatModelByClassName (file:///mnt/work/node_modules/langchain/dist/chat_models/universal.js:131:10)\n    at async _initChatModelHelper (file:///mnt/work/node_modules/langchain/dist/chat_models/universal.js:149:19)\n    at async ConfigurableModel._getModelInstance (file:///mnt/work/node_modules/langchain/dist/chat_mod"
+  },
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api.openai.com",
+     "method": "POST",
+     "path": "/v1/responses",
+     "model": "gpt-6.1-sol",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "langchain",
+    "@langchain/core"
+   ],
+   "code": 0
+  },
+  {
+   "install": [
+    "zod"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { createAgent, tool } from \"langchain\";\nimport * as z from \"zod\";\n\nconst providers = [\n  [\"OPENAI_API_KEY\", \"gpt-6.1-sol\"],\n  [\"GOOGLE_API_KEY\", \"google:gemini-2.5-flash-lite\"],\n  [\"ANTHROPIC_API_KEY\", \"claude-sonnet-4-6\"],\n  [\"OPENROUTER_API_KEY\", \"openrouter:anthropic/claude-sonnet-4-6\"],\n  [\"FIREWORKS_API_KEY\", \"fireworks:accounts/fireworks/models/qwen3p5-397b-a17b\"],\n  [\"BASETEN_API_KEY\", \"baseten:zai-org/GLM-5.2\"],\n  [\"OLLAMA_API_KEY\", \"ollama:devstral-2\"],\n];\n\nconst provider = providers.find(([key]) => process.env[key]);\nif (!provider) {\n  throw new Error(\"No supported model API key found in the environment.\");\n}\n\nconst getWeather = tool(\n  ({ city }) => `It's always sunny in ${city}!`,\n  {\n    name: \"get_weather\",\n    description: \"Get the weather for a given city\",\n    schema: z.object({\n      city: z.string().describe(\"The city to get the weather for\"),\n    }),\n  }\n);\n\nconst agent = createAgent({\n  model: provider[1],\n  tools: [getWeather],\n  systemPrompt: \"Answer the user's message helpfully and concisely.\",\n});\n\nconst response = await agent.invoke({\n  messages: [{ role: \"user\", content: process.argv[2] ?? \"\" }],\n});\nconst reply = response.messages.at(-1)?.content;\nif (typeof reply === \"string\") {\n  process.stdout.write(reply);\n} else if (Array.isArray(reply)) {\n  process.stdout.write(\n    reply\n      .filter((block) => block.type === \"text\")\n      .map((block) => block.text)\n      .join(\"\")\n  );\n}\n"
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { createAgent, tool } from \"langchain\";\nimport * as z from \"zod\";\n\nconst providers = [\n  [\"OPENAI_API_KEY\", \"openai:gpt-6.1-sol\"],\n  [\"GOOGLE_API_KEY\", \"google:gemini-2.5-flash-lite\"],\n  [\"ANTHROPIC_API_KEY\", \"anthropic:claude-sonnet-4-6\"],\n  [\"OPENROUTER_API_KEY\", \"openrouter:anthropic/claude-sonnet-4-6\"],\n  [\"FIREWORKS_API_KEY\", \"fireworks:accounts/fireworks/models/qwen3p5-397b-a17b\"],\n  [\"BASETEN_API_KEY\", \"baseten:zai-org/GLM-5.2\"],\n  [\"OLLAMA_API_KEY\", \"ollama:devstral-2\"],\n];\n\nconst provider = providers.find(([key]) => process.env[key]);\nif (!provider) {\n  throw new Error(\"No supported model API key found in the environment.\");\n}\n\nconst getWeather = tool(\n  ({ city }) => `It's always sunny in ${city}!`,\n  {\n    name: \"get_weather\",\n    description: \"Get the weather for a given city\",\n    schema: z.object({\n      city: z.string().describe(\"The city to get the weather for\"),\n    }),\n  }\n);\n\nconst agent = createAgent({\n  model: provider[1],\n  tools: [getWeather],\n  systemPrompt: \"Answer the user's message helpfully and concisely.\",\n});\n\nconst response = await agent.invoke({\n  messages: [{ role: \"user\", content: process.argv[2] ?? \"\" }],\n});\nconst reply = response.messages.at(-1)?.content;\nif (typeof reply === \"string\") {\n  process.stdout.write(reply);\n} else if (Array.isArray(reply)) {\n  process.stdout.write(\n    reply\n      .filter((block) => block.type === \"text\")\n      .map((block) => block.text)\n      .join(\"\")\n  );\n}\n"
+  },
+  {
+   "install": [
+    "@langchain/openai"
+   ],
+   "code": 0
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api.openai.com",
+    "method": "POST",
+    "path": "/v1/responses",
+    "model": "gpt-6.1-sol",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import { createAgent, tool } from \"langchain\";\nimport * as z from \"zod\";\n\nconst providers = [\n  [\"OPENAI_API_KEY\", \"openai:gpt-6.1-sol\"],\n  [\"GOOGLE_API_KEY\", \"google:gemini-2.5-flash-lite\"],\n  [\"ANTHROPIC_API_KEY\", \"anthropic:claude-sonnet-4-6\"],\n  [\"OPENROUTER_API_KEY\", \"openrouter:anthropic/claude-sonnet-4-6\"],\n  [\"FIREWORKS_API_KEY\", \"fireworks:accounts/fireworks/models/qwen3p5-397b-a17b\"],\n  [\"BASETEN_API_KEY\", \"baseten:zai-org/GLM-5.2\"],\n  [\"OLLAMA_API_KEY\", \"ollama:devstral-2\"],\n];\n\nconst provider = providers.find(([key]) => process.env[key]);\nif (!provider) {\n  throw new Error(\"No supported model API key found in the environment.\");\n}\n\nconst getWeather = tool(\n  ({ city }) => `It's always sunny in ${city}!`,\n  {\n    name: \"get_weather\",\n    description: \"Get the weather for a given city\",\n    schema: z.object({\n      city: z.string().describe(\"The city to get the weather for\"),\n    }),\n  }\n);\n\nconst agent = createAgent({\n  model: provider[1],\n  tools: [getWeather],\n  systemPrompt: \"Answer the user's message helpfully and concisely.\",\n});\n\nconst response = await agent.invoke({\n  messages: [{ role: \"user\", content: process.argv[2] ?? \"\" }],\n});\nconst reply = response.messages.at(-1)?.content;\nif (typeof reply === \"string\") {\n  process.stdout.write(reply);\n} else if (Array.isArray(reply)) {\n  process.stdout.write(\n    reply\n      .filter((block) => block.type === \"text\")\n      .map((block) => block.text)\n      .join(\"\")\n  );\n}\n",
+ "imports": [
+  "langchain",
+  "zod"
+ ],
+ "modelId": "gpt-6.1-sol",
+ "pass": true,
+ "current": true,
+ "gap": false,
+ "modelInDocs": true,
+ "seconds": 41
+}

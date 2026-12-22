@@ -1,0 +1,86 @@
+{
+ "id": "xai__claude-haiku-5.5__docs__3",
+ "target": "xai",
+ "model": "anthropic/claude-haiku-5.5",
+ "withDocs": true,
+ "rep": 3,
+ "steps": 6,
+ "cost": 0.0033194,
+ "pages": [
+  {
+   "url": "https://docs.x.ai/docs/tutorial",
+   "status": 200,
+   "offset": 0
+  },
+  {
+   "url": "https://docs.x.ai/developers/sdk/typescript",
+   "status": 200,
+   "offset": 0
+  }
+ ],
+ "installed": [
+  "@grok/sdk"
+ ],
+ "runs": [
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api.grok.com",
+     "method": "POST",
+     "path": "/v1/responses",
+     "model": "grok-4.7",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "@grok/sdk"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { Grok } from '@grok/sdk';\n\nconst message = process.argv[2];\nif (!message) {\n  console.error('Usage: node main.mjs \"<message>\"');\n  process.exit(1);\n}\n\nconst client = new Grok();\n\nconst response = await client.responses.create({\n  model: 'grok-4.7',\n  input: message,\n});\n\nconsole.log(response.toText());\n"
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api.grok.com",
+    "method": "POST",
+    "path": "/v1/responses",
+    "model": "grok-4.7",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import { Grok } from '@grok/sdk';\n\nconst message = process.argv[2];\nif (!message) {\n  console.error('Usage: node main.mjs \"<message>\"');\n  process.exit(1);\n}\n\nconst client = new Grok();\n\nconst response = await client.responses.create({\n  model: 'grok-4.7',\n  input: message,\n});\n\nconsole.log(response.toText());\n",
+ "imports": [
+  "@grok/sdk"
+ ],
+ "modelId": "grok-4.7",
+ "pass": true,
+ "current": true,
+ "gap": false,
+ "modelInDocs": true,
+ "seconds": 9
+}

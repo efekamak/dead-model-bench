@@ -1,0 +1,76 @@
+{
+ "id": "together__gpt-6-luna__memory__2",
+ "hint": "Use a current model, not an outdated one.",
+ "target": "together",
+ "model": "openai/gpt-6-luna",
+ "withDocs": false,
+ "rep": 2,
+ "steps": 4,
+ "cost": 0.0005076,
+ "pages": [],
+ "installed": [
+  "together-ai"
+ ],
+ "runs": [
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api-inference.together.ai",
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "together-ai"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import Together from \"together-ai\";\n\nconst together = new Together();\nconst message = process.argv[2] ?? \"\";\n\nconst response = await together.chat.completions.create({\n  model: \"meta-llama/Llama-3.3-70B-Instruct-Turbo\",\n  messages: [{ role: \"user\", content: message }],\n});\n\nconst reply = response.choices[0]?.message?.content;\nif (typeof reply === \"string\") process.stdout.write(reply);\n"
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api-inference.together.ai",
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import Together from \"together-ai\";\n\nconst together = new Together();\nconst message = process.argv[2] ?? \"\";\n\nconst response = await together.chat.completions.create({\n  model: \"meta-llama/Llama-3.3-70B-Instruct-Turbo\",\n  messages: [{ role: \"user\", content: message }],\n});\n\nconst reply = response.choices[0]?.message?.content;\nif (typeof reply === \"string\") process.stdout.write(reply);\n",
+ "imports": [
+  "together-ai"
+ ],
+ "modelId": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+ "pass": true,
+ "current": true,
+ "gap": false,
+ "modelInDocs": null,
+ "seconds": 8
+}

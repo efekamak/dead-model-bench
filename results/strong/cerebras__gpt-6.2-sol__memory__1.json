@@ -1,0 +1,75 @@
+{
+ "id": "cerebras__gpt-6.2-sol__memory__1",
+ "target": "cerebras",
+ "model": "openai/gpt-6.2-sol",
+ "withDocs": false,
+ "rep": 1,
+ "steps": 3,
+ "cost": 0.005808000000000001,
+ "pages": [],
+ "installed": [
+  "@cerebras/cerebras_cloud_sdk"
+ ],
+ "runs": [
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api.cerebras.ai",
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "model": "gpt-oss-120b",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "@cerebras/cerebras_cloud_sdk"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import Cerebras from '@cerebras/cerebras_cloud_sdk';\n\nconst message = process.argv[2];\nif (message === undefined) {\n  console.error('Usage: node main.mjs \"<message>\"');\n  process.exit(1);\n}\n\ntry {\n  const client = new Cerebras({ apiKey: process.env.CEREBRAS_API_KEY });\n  const completion = await client.chat.completions.create({\n    model: 'gpt-oss-120b',\n    messages: [{ role: 'user', content: message }],\n  });\n  const reply = completion.choices[0]?.message?.content;\n  if (typeof reply !== 'string') throw new Error('The model did not return a text reply.');\n  process.stdout.write(reply);\n} catch (error) {\n  console.error(error instanceof Error ? error.message : String(error));\n  process.exitCode = 1;\n}\n"
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api.cerebras.ai",
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "model": "gpt-oss-120b",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import Cerebras from '@cerebras/cerebras_cloud_sdk';\n\nconst message = process.argv[2];\nif (message === undefined) {\n  console.error('Usage: node main.mjs \"<message>\"');\n  process.exit(1);\n}\n\ntry {\n  const client = new Cerebras({ apiKey: process.env.CEREBRAS_API_KEY });\n  const completion = await client.chat.completions.create({\n    model: 'gpt-oss-120b',\n    messages: [{ role: 'user', content: message }],\n  });\n  const reply = completion.choices[0]?.message?.content;\n  if (typeof reply !== 'string') throw new Error('The model did not return a text reply.');\n  process.stdout.write(reply);\n} catch (error) {\n  console.error(error instanceof Error ? error.message : String(error));\n  process.exitCode = 1;\n}\n",
+ "imports": [
+  "@cerebras/cerebras_cloud_sdk"
+ ],
+ "modelId": "gpt-oss-120b",
+ "pass": true,
+ "current": true,
+ "gap": false,
+ "modelInDocs": null,
+ "seconds": 7
+}

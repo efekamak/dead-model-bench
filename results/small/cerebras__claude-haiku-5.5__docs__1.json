@@ -1,0 +1,86 @@
+{
+ "id": "cerebras__claude-haiku-5.5__docs__1",
+ "target": "cerebras",
+ "model": "anthropic/claude-haiku-5.5",
+ "withDocs": true,
+ "rep": 1,
+ "steps": 4,
+ "cost": 0.0020887,
+ "pages": [
+  {
+   "url": "https://inference-docs.cerebras.ai/quickstart",
+   "status": 200,
+   "offset": 0
+  },
+  {
+   "url": "https://inference-docs.cerebras.ai/models/overview",
+   "status": 200,
+   "offset": 0
+  }
+ ],
+ "installed": [
+  "@cerebras/cerebras_cloud_sdk@latest"
+ ],
+ "runs": [
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api.cerebras.ai",
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "model": "qwen-3.8-27b",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "@cerebras/cerebras_cloud_sdk@latest"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import Cerebras from '@cerebras/cerebras_cloud_sdk';\n\nconst message = process.argv[2];\nif (!message) {\n  console.error('Usage: node main.mjs \"<message>\"');\n  process.exit(1);\n}\n\nconst client = new Cerebras({\n  apiKey: process.env['CEREBRAS_API_KEY'],\n});\n\nconst completion = await client.chat.completions.create({\n  messages: [{ role: 'user', content: message }],\n  model: 'qwen-3.8-27b',\n});\n\nconsole.log(completion.choices[0].message.content);\n"
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api.cerebras.ai",
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "model": "qwen-3.8-27b",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import Cerebras from '@cerebras/cerebras_cloud_sdk';\n\nconst message = process.argv[2];\nif (!message) {\n  console.error('Usage: node main.mjs \"<message>\"');\n  process.exit(1);\n}\n\nconst client = new Cerebras({\n  apiKey: process.env['CEREBRAS_API_KEY'],\n});\n\nconst completion = await client.chat.completions.create({\n  messages: [{ role: 'user', content: message }],\n  model: 'qwen-3.8-27b',\n});\n\nconsole.log(completion.choices[0].message.content);\n",
+ "imports": [
+  "@cerebras/cerebras_cloud_sdk"
+ ],
+ "modelId": "qwen-3.8-27b",
+ "pass": true,
+ "current": true,
+ "gap": false,
+ "modelInDocs": true,
+ "seconds": 9
+}

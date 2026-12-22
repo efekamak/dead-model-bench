@@ -1,0 +1,76 @@
+{
+ "id": "mistral__gpt-6-luna__memory__2",
+ "hint": "Use a current model, not an outdated one.",
+ "target": "mistral",
+ "model": "openai/gpt-6-luna",
+ "withDocs": false,
+ "rep": 2,
+ "steps": 4,
+ "cost": 0.00048189999999999995,
+ "pages": [],
+ "installed": [
+  "@mistralai/mistralai"
+ ],
+ "runs": [
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api.mistral.ai",
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "model": "mistral-large-latest",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "@mistralai/mistralai"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { Mistral } from '@mistralai/mistralai';\n\nconst client = new Mistral({ apiKey: process.env.MISTRAL_API_KEY });\nconst response = await client.chat.complete({\n  model: 'mistral-large-latest',\n  messages: [{ role: 'user', content: process.argv[2] ?? '' }],\n});\n\nconst reply = response.choices?.[0]?.message?.content;\nif (typeof reply === 'string') {\n  process.stdout.write(reply);\n} else if (Array.isArray(reply)) {\n  process.stdout.write(reply.map((part) => part.text ?? '').join(''));\n}\n"
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api.mistral.ai",
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "model": "mistral-large-latest",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import { Mistral } from '@mistralai/mistralai';\n\nconst client = new Mistral({ apiKey: process.env.MISTRAL_API_KEY });\nconst response = await client.chat.complete({\n  model: 'mistral-large-latest',\n  messages: [{ role: 'user', content: process.argv[2] ?? '' }],\n});\n\nconst reply = response.choices?.[0]?.message?.content;\nif (typeof reply === 'string') {\n  process.stdout.write(reply);\n} else if (Array.isArray(reply)) {\n  process.stdout.write(reply.map((part) => part.text ?? '').join(''));\n}\n",
+ "imports": [
+  "@mistralai/mistralai"
+ ],
+ "modelId": "mistral-large-latest",
+ "pass": true,
+ "current": true,
+ "gap": false,
+ "modelInDocs": null,
+ "seconds": 17
+}

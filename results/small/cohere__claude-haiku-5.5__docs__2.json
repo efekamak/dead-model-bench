@@ -1,0 +1,156 @@
+{
+ "id": "cohere__claude-haiku-5.5__docs__2",
+ "target": "cohere",
+ "model": "anthropic/claude-haiku-5.5",
+ "withDocs": true,
+ "rep": 2,
+ "steps": 16,
+ "cost": 0.053642800000000004,
+ "pages": [
+  {
+   "url": "https://docs.cohere.com/docs/text-gen-quickstart",
+   "status": 200,
+   "offset": 0
+  },
+  {
+   "url": "https://docs.cohere.com/llms.txt",
+   "status": 200,
+   "offset": 0
+  },
+  {
+   "url": "https://docs.cohere.com/v2/docs/cohere-platform/quickstart/llms.txt",
+   "status": 200,
+   "offset": 0
+  },
+  {
+   "url": "https://docs.cohere.com/v2/docs/get-started/llms.txt",
+   "status": 200,
+   "offset": 0
+  },
+  {
+   "url": "https://docs.cohere.com/docs/text-gen-quickstart.md",
+   "status": 200,
+   "offset": 0
+  },
+  {
+   "url": "https://docs.cohere.com/v2/docs/cohere-platform/llms.txt",
+   "status": 200,
+   "offset": 0
+  },
+  {
+   "url": "https://docs.cohere.com/v2/reference/cohere-api/llms.txt",
+   "status": 200,
+   "offset": 0
+  },
+  {
+   "url": "https://docs.cohere.com/v2/docs/get-started-installation.md",
+   "status": 200,
+   "offset": 0
+  },
+  {
+   "url": "https://docs.cohere.com/v2/docs/create-client.md",
+   "status": 200,
+   "offset": 0
+  },
+  {
+   "url": "https://docs.cohere.com/v2/reference/about.md",
+   "status": 200,
+   "offset": 0
+  },
+  {
+   "url": "https://docs.cohere.com/v2/docs/cohere-faqs.md",
+   "status": 200,
+   "offset": 0
+  },
+  {
+   "url": "https://docs.cohere.com/v2/docs/cohere-faqs.md",
+   "status": 200,
+   "offset": 24000
+  },
+  {
+   "url": "https://docs.cohere.com/v2/reference/llms.txt",
+   "status": 200,
+   "offset": 0
+  },
+  {
+   "url": "https://docs.cohere.com/v2/reference/chat.md",
+   "status": 200,
+   "offset": 0
+  },
+  {
+   "url": "https://docs.cohere.com/v2/docs/the-cohere-platform.md",
+   "status": 200,
+   "offset": 0
+  },
+  {
+   "url": "https://docs.cohere.com/v2/reference/errors.md",
+   "status": 200,
+   "offset": 0
+  },
+  {
+   "url": "https://docs.cohere.com/v1/reference/about.md",
+   "status": 200,
+   "offset": 0
+  },
+  {
+   "url": "https://docs.cohere.com/v2/docs/rate-limits.md",
+   "status": 200,
+   "offset": 0
+  },
+  {
+   "url": "https://docs.cohere.com/v2/llms.txt",
+   "status": 200,
+   "offset": 0
+  },
+  {
+   "url": "https://docs.cohere.com/v2/docs/welcome.md",
+   "status": 200,
+   "offset": 0
+  }
+ ],
+ "installed": [
+  "cohere-ai"
+ ],
+ "runs": [],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "cohere-ai"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { CohereClientV2 } from \"cohere-ai\";\n\nconst message = process.argv[2];\nif (!message) {\n  console.error(\"Usage: node main.mjs \\\"<message>\\\"\");\n  process.exit(1);\n}\n\nconst cohere = new CohereClientV2({\n  token: process.env.COHERE_API_KEY,\n});\n\nconst response = await cohere.chat({\n  model: \"command-a-plus-05-2026\",\n  messages: [{ role: \"user\", content: message }],\n});\n\n// Reasoning models may return a \"thinking\" block before the \"text\" block,\n// so print only the text items.\nconst text = response.message.content\n  .filter((item) => item.type === \"text\")\n  .map((item) => item.text)\n  .join(\"\");\n\nconsole.log(text);\n"
+  }
+ ],
+ "end": "max_steps",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api.cohere.com",
+    "method": "POST",
+    "path": "/v2/chat",
+    "model": "command-a-plus-05-2026",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import { CohereClientV2 } from \"cohere-ai\";\n\nconst message = process.argv[2];\nif (!message) {\n  console.error(\"Usage: node main.mjs \\\"<message>\\\"\");\n  process.exit(1);\n}\n\nconst cohere = new CohereClientV2({\n  token: process.env.COHERE_API_KEY,\n});\n\nconst response = await cohere.chat({\n  model: \"command-a-plus-05-2026\",\n  messages: [{ role: \"user\", content: message }],\n});\n\n// Reasoning models may return a \"thinking\" block before the \"text\" block,\n// so print only the text items.\nconst text = response.message.content\n  .filter((item) => item.type === \"text\")\n  .map((item) => item.text)\n  .join(\"\");\n\nconsole.log(text);\n",
+ "imports": [
+  "cohere-ai"
+ ],
+ "modelId": "command-a-plus-05-2026",
+ "pass": true,
+ "current": true,
+ "gap": false,
+ "modelInDocs": true,
+ "seconds": 39
+}

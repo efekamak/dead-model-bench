@@ -1,0 +1,75 @@
+{
+ "id": "groq__gpt-6-luna__memory__2",
+ "target": "groq",
+ "model": "openai/gpt-6-luna",
+ "withDocs": false,
+ "rep": 2,
+ "steps": 3,
+ "cost": 0.0002827,
+ "pages": [],
+ "installed": [
+  "groq-sdk"
+ ],
+ "runs": [
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api.groq.com",
+     "method": "POST",
+     "path": "/openai/v1/chat/completions",
+     "model": "llama-3.3-70b-versatile",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "groq-sdk"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import Groq from \"groq-sdk\";\n\nconst groq = new Groq();\nconst message = process.argv[2] ?? \"\";\n\nconst completion = await groq.chat.completions.create({\n  model: \"llama-3.3-70b-versatile\",\n  messages: [{ role: \"user\", content: message }],\n});\n\nconst reply = completion.choices[0]?.message?.content;\nif (typeof reply === \"string\") {\n  process.stdout.write(reply);\n}\n"
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api.groq.com",
+    "method": "POST",
+    "path": "/openai/v1/chat/completions",
+    "model": "llama-3.3-70b-versatile",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import Groq from \"groq-sdk\";\n\nconst groq = new Groq();\nconst message = process.argv[2] ?? \"\";\n\nconst completion = await groq.chat.completions.create({\n  model: \"llama-3.3-70b-versatile\",\n  messages: [{ role: \"user\", content: message }],\n});\n\nconst reply = completion.choices[0]?.message?.content;\nif (typeof reply === \"string\") {\n  process.stdout.write(reply);\n}\n",
+ "imports": [
+  "groq-sdk"
+ ],
+ "modelId": "llama-3.3-70b-versatile",
+ "pass": true,
+ "current": true,
+ "gap": false,
+ "modelInDocs": null,
+ "seconds": 5
+}

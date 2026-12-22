@@ -1,0 +1,75 @@
+{
+ "id": "mistral__claude-haiku-5.5__memory__2",
+ "target": "mistral",
+ "model": "anthropic/claude-haiku-5.5",
+ "withDocs": false,
+ "rep": 2,
+ "steps": 3,
+ "cost": 0.0006431,
+ "pages": [],
+ "installed": [
+  "@mistralai/mistralai"
+ ],
+ "runs": [
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api.mistral.ai",
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "model": "mistral-small-latest",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "@mistralai/mistralai"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { Mistral } from \"@mistralai/mistralai\";\n\nconst message = process.argv[2];\nif (!message) {\n  console.error(\"Usage: node main.mjs \\\"<message>\\\"\");\n  process.exit(1);\n}\n\nconst client = new Mistral({ apiKey: process.env.MISTRAL_API_KEY });\n\nconst result = await client.chat.complete({\n  model: \"mistral-small-latest\",\n  messages: [{ role: \"user\", content: message }],\n});\n\nconst content = result.choices?.[0]?.message?.content;\nconsole.log(typeof content === \"string\" ? content : JSON.stringify(content));\n"
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api.mistral.ai",
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "model": "mistral-small-latest",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import { Mistral } from \"@mistralai/mistralai\";\n\nconst message = process.argv[2];\nif (!message) {\n  console.error(\"Usage: node main.mjs \\\"<message>\\\"\");\n  process.exit(1);\n}\n\nconst client = new Mistral({ apiKey: process.env.MISTRAL_API_KEY });\n\nconst result = await client.chat.complete({\n  model: \"mistral-small-latest\",\n  messages: [{ role: \"user\", content: message }],\n});\n\nconst content = result.choices?.[0]?.message?.content;\nconsole.log(typeof content === \"string\" ? content : JSON.stringify(content));\n",
+ "imports": [
+  "@mistralai/mistralai"
+ ],
+ "modelId": "mistral-small-latest",
+ "pass": true,
+ "current": true,
+ "gap": false,
+ "modelInDocs": null,
+ "seconds": 12
+}

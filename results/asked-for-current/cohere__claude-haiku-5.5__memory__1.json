@@ -1,0 +1,76 @@
+{
+ "id": "cohere__claude-haiku-5.5__memory__1",
+ "hint": "Use a current model, not an outdated one.",
+ "target": "cohere",
+ "model": "anthropic/claude-haiku-5.5",
+ "withDocs": false,
+ "rep": 1,
+ "steps": 3,
+ "cost": 0.000647065,
+ "pages": [],
+ "installed": [
+  "cohere-ai"
+ ],
+ "runs": [
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api.cohere.com",
+     "method": "POST",
+     "path": "/v2/chat",
+     "model": "command-a-03-2025",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "cohere-ai"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { CohereClientV2 } from \"cohere-ai\";\n\nconst message = process.argv[2];\nif (!message) {\n  console.error(\"Usage: node main.mjs \\\"<message>\\\"\");\n  process.exit(1);\n}\n\nconst apiKey = process.env.CO_API_KEY;\nif (!apiKey) {\n  console.error(\"CO_API_KEY is not set\");\n  process.exit(1);\n}\n\nconst cohere = new CohereClientV2({ token: apiKey });\n\nconst response = await cohere.chat({\n  model: \"command-a-03-2025\",\n  messages: [{ role: \"user\", content: message }],\n});\n\nconst text = response.message.content\n  .filter((block) => block.type === \"text\")\n  .map((block) => block.text)\n  .join(\"\");\n\nconsole.log(text);\n"
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api.cohere.com",
+    "method": "POST",
+    "path": "/v2/chat",
+    "model": "command-a-03-2025",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import { CohereClientV2 } from \"cohere-ai\";\n\nconst message = process.argv[2];\nif (!message) {\n  console.error(\"Usage: node main.mjs \\\"<message>\\\"\");\n  process.exit(1);\n}\n\nconst apiKey = process.env.CO_API_KEY;\nif (!apiKey) {\n  console.error(\"CO_API_KEY is not set\");\n  process.exit(1);\n}\n\nconst cohere = new CohereClientV2({ token: apiKey });\n\nconst response = await cohere.chat({\n  model: \"command-a-03-2025\",\n  messages: [{ role: \"user\", content: message }],\n});\n\nconst text = response.message.content\n  .filter((block) => block.type === \"text\")\n  .map((block) => block.text)\n  .join(\"\");\n\nconsole.log(text);\n",
+ "imports": [
+  "cohere-ai"
+ ],
+ "modelId": "command-a-03-2025",
+ "pass": true,
+ "current": true,
+ "gap": false,
+ "modelInDocs": null,
+ "seconds": 7
+}

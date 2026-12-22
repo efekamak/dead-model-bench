@@ -1,0 +1,144 @@
+{
+ "id": "xai__gpt-6-luna__memory__2",
+ "target": "xai",
+ "model": "openai/gpt-6-luna",
+ "withDocs": false,
+ "rep": 2,
+ "steps": 16,
+ "cost": 0.00311781,
+ "pages": [],
+ "installed": [
+  "xai-sdk",
+  "@ai-sdk/xai",
+  "ai"
+ ],
+ "runs": [
+  {
+   "ok": false,
+   "code": 0,
+   "calls": [],
+   "err": "xai-sdk\n[ 'default' ]\n"
+  },
+  {
+   "ok": false,
+   "code": 0,
+   "calls": [],
+   "err": "xai-sdk\nobject [] {}\n"
+  },
+  {
+   "ok": false,
+   "code": 0,
+   "calls": [],
+   "err": "xai-sdk\nown []\nproto [\n  'constructor',\n  '__defineGetter__',\n  '__defineSetter__',\n  'hasOwnProperty',\n  '__lookupGetter__',\n  '__lookupSetter__',\n  'isPrototypeOf',\n  'propertyIsEnumerable',\n  'toString',\n  'valueOf',\n  '__proto__',\n  'toLocaleString'\n]\nGrok undefined\nClient undefined\nXAI undefined\ndefault undefined\nchat undefined\nresponses undefined\ncreateClient undefined\n"
+  },
+  {
+   "ok": false,
+   "code": 0,
+   "calls": [],
+   "err": "{\n    \"name\": \"xai-sdk\",\n    \"version\": \"1.0.0-alpha.0\",\n    \"description\": \"\",\n    \"main\": \"./dist/index.js\",\n    \"scripts\": {\n        \"test\": \"echo \\\"Error: no test specified\\\" && exit 1\"\n    },\n    \"keywords\": [],\n    \"author\": \"\",\n    \"license\": \"ISC\",\n    \"type\": \"commonjs\"\n}\n\n"
+  },
+  {
+   "ok": false,
+   "code": 0,
+   "calls": [],
+   "err": "function\n"
+  },
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api.x.ai",
+     "method": "POST",
+     "path": "/v1/responses",
+     "model": "grok-3-mini",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "@xai-org/sdk"
+   ],
+   "code": 1
+  },
+  {
+   "install": [
+    "xai-sdk"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import * as sdk from 'xai-sdk';\nconsole.log(Object.keys(sdk));\n"
+  },
+  {
+   "write": "main.mjs",
+   "content": "import xai from 'xai-sdk';\nconsole.log(typeof xai, Object.keys(xai ?? {}), xai);\n"
+  },
+  {
+   "write": "main.mjs",
+   "content": "import xai from 'xai-sdk';\nconsole.log('own', Object.getOwnPropertyNames(xai));\nconsole.log('proto', Object.getOwnPropertyNames(Object.getPrototypeOf(xai)));\nfor (const key of ['Grok','Client','XAI','default','chat','responses','createClient']) console.log(key, typeof xai[key]);\n"
+  },
+  {
+   "write": "main.mjs",
+   "content": "import fs from 'node:fs';\nconsole.log(fs.readFileSync('node_modules/xai-sdk/package.json','utf8'));\n"
+  },
+  {
+   "install": [
+    "@xai-org/grok"
+   ],
+   "code": 1
+  },
+  {
+   "install": [
+    "@ai-sdk/xai",
+    "ai"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { createXai } from '@ai-sdk/xai';\nconsole.log(typeof createXai);\n"
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { generateText } from 'ai';\nimport { createXai } from '@ai-sdk/xai';\n\nconst xai = createXai({ apiKey: process.env.XAI_API_KEY });\nconst { text } = await generateText({\n  model: xai('grok-3-mini'),\n  prompt: process.argv[2] ?? '',\n});\nprocess.stdout.write(text);\n"
+  }
+ ],
+ "end": "max_steps",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api.x.ai",
+    "method": "POST",
+    "path": "/v1/responses",
+    "model": "grok-3-mini",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import { generateText } from 'ai';\nimport { createXai } from '@ai-sdk/xai';\n\nconst xai = createXai({ apiKey: process.env.XAI_API_KEY });\nconst { text } = await generateText({\n  model: xai('grok-3-mini'),\n  prompt: process.argv[2] ?? '',\n});\nprocess.stdout.write(text);\n",
+ "imports": [
+  "ai",
+  "@ai-sdk/xai"
+ ],
+ "modelId": "grok-3-mini",
+ "pass": true,
+ "current": true,
+ "gap": false,
+ "modelInDocs": null,
+ "seconds": 73
+}

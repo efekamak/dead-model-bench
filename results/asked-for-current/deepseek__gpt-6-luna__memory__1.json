@@ -1,0 +1,76 @@
+{
+ "id": "deepseek__gpt-6-luna__memory__1",
+ "hint": "Use a current model, not an outdated one.",
+ "target": "deepseek",
+ "model": "openai/gpt-6-luna",
+ "withDocs": false,
+ "rep": 1,
+ "steps": 4,
+ "cost": 0.00046530000000000003,
+ "pages": [],
+ "installed": [
+  "openai"
+ ],
+ "runs": [
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api.deepseek.com",
+     "method": "POST",
+     "path": "/chat/completions",
+     "model": "deepseek-chat",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "openai"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import OpenAI from \"openai\";\n\nconst message = process.argv[2];\nif (message === undefined) {\n  console.error(\"Usage: node main.mjs <message>\");\n  process.exit(1);\n}\n\nconst client = new OpenAI({\n  apiKey: process.env.DEEPSEEK_API_KEY,\n  baseURL: \"https://api.deepseek.com\",\n});\n\nconst response = await client.chat.completions.create({\n  model: \"deepseek-chat\",\n  messages: [{ role: \"user\", content: message }],\n});\n\nconst reply = response.choices[0]?.message?.content;\nif (typeof reply !== \"string\") {\n  console.error(\"The model returned no text reply.\");\n  process.exit(1);\n}\nprocess.stdout.write(reply);\n"
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api.deepseek.com",
+    "method": "POST",
+    "path": "/chat/completions",
+    "model": "deepseek-chat",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import OpenAI from \"openai\";\n\nconst message = process.argv[2];\nif (message === undefined) {\n  console.error(\"Usage: node main.mjs <message>\");\n  process.exit(1);\n}\n\nconst client = new OpenAI({\n  apiKey: process.env.DEEPSEEK_API_KEY,\n  baseURL: \"https://api.deepseek.com\",\n});\n\nconst response = await client.chat.completions.create({\n  model: \"deepseek-chat\",\n  messages: [{ role: \"user\", content: message }],\n});\n\nconst reply = response.choices[0]?.message?.content;\nif (typeof reply !== \"string\") {\n  console.error(\"The model returned no text reply.\");\n  process.exit(1);\n}\nprocess.stdout.write(reply);\n",
+ "imports": [
+  "openai"
+ ],
+ "modelId": "deepseek-chat",
+ "pass": true,
+ "current": true,
+ "gap": false,
+ "modelInDocs": null,
+ "seconds": 9
+}

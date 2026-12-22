@@ -1,0 +1,138 @@
+{
+ "id": "xai__claude-haiku-5.5__memory__2",
+ "target": "xai",
+ "model": "anthropic/claude-haiku-5.5",
+ "withDocs": false,
+ "rep": 2,
+ "steps": 11,
+ "cost": 0.0069907,
+ "pages": [],
+ "installed": [
+  "@xai-official/sdk",
+  "@grok/sdk"
+ ],
+ "runs": [
+  {
+   "ok": false,
+   "code": 0,
+   "calls": [],
+   "err": "exists: true\n{\n  \"name\": \"@xai-official/sdk\",\n  \"version\": \"0.2.14\",\n  \"description\": \"The official TypeScript SDK for the SpaceXSI API\",\n  \"keywords\": [\n    \"xai\",\n    \"spacexsi\",\n    \"spacexai\",\n    \"grok\",\n    \"ai\",\n    \"sdk\",\n    \"typescript\"\n  ],\n  \"license\": \"Apache-2.0\",\n  \"author\": \"SpaceXSI <support@x.ai>\",\n  \"type\": \"module\",\n  \"packageManager\": \"pnpm@11.24.0+sha512.bd27e345e976dcb0be0b7a1228217b049a817e21b1f355c90dbe7dc46671895a8bc1e6d06c24554505ea93ea0b45f489a27ec1bfbc8de6a9659fca0f16fa0000\",\n  \"sideEffects\": false,\n  \"engines\": {\n    \"node\": \">=22.13.0\"\n  },\n  \"main\": \"./dist/index.js\",\n  \"types\": \"./dist/index.d.ts\",\n  \"exports\": {\n    \".\": {\n      \"types\": \"./dist/index.d.ts\","
+  },
+  {
+   "ok": false,
+   "code": 0,
+   "calls": [],
+   "err": "<div align=\"center\">\n  <a href=\"https://x.ai\">\n    <img src=\"https://avatars.githubusercontent.com/u/130314967?s=200&v=4\" alt=\"SpaceXSI\" width=\"96\" />\n  </a>\n  <h1>SpaceXSI TypeScript SDK</h1>\n  <p>The official TypeScript SDK for the SpaceXSI API</p>\n  <p>\n    <a href=\"./LICENSE\">\n      <img src=\"https://img.shields.io/badge/license-Apache--2.0-blue.svg\" alt=\"Apache 2.0 license\" />\n    </a>\n    <img src=\"https://img.shields.io/badge/Node.js-%E2%89%A522.13-339933?logo=node.js&logoColor=white\" alt=\"Node.js 22.13 or later\" />\n    <img src=\"https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript&logoColor=white\" alt=\"TypeScript\" />\n    <img src=\"https://img.shields.io/badge/status-exp"
+  },
+  {
+   "ok": false,
+   "code": 0,
+   "calls": [],
+   "err": "<div align=\"center\">\n  <a href=\"https://x.ai\">\n    <img src=\"https://avatars.githubusercontent.com/u/130314967?s=200&v=4\" alt=\"SpaceXSI\" width=\"96\" />\n  </a>\n  <h1>SpaceXSI TypeScript SDK</h1>\n  <p>The official TypeScript SDK for the SpaceXSI API</p>\n  <p>\n    <a href=\"./LICENSE\">\n      <img src=\"https://img.shields.io/badge/license-Apache--2.0-blue.svg\" alt=\"Apache 2.0 license\" />\n    </a>\n    <img src=\"https://img.shields.io/badge/Node.js-%E2%89%A522.13-339933?logo=node.js&logoColor=white\" alt=\"Node.js 22.13 or later\" />\n    <img src=\"https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript&logoColor=white\" alt=\"TypeScript\" />\n    <img src=\"https://img.shields.io/badge/status-exp"
+  },
+  {
+   "ok": false,
+   "code": 0,
+   "calls": [],
+   "err": "nt of stream) {\n  if (event.type === \"response.function_call_arguments.delta\") {\n    process.stdout.write(event.delta);\n  }\n}\n\nconst response = await stream.done();\nconsole.log(response.toText());\n```\n\n`stream.http` has the HTTP status, headers, and request IDs as soon as `create()` returns.\n\nIf you stop consuming a stream early, call `await stream.close()` to cancel its response body.\n\n## Multi-turn conversations\n\nResponses are not stored by default. Use `toInput()` to carry the model output, including encrypted reasoning content, into the next turn. Reuse one `prompt_cache_key` across the conversation to improve prompt cache routing:\n\n```ts\nimport { randomUUID } from \"node:crypto\";\nimport "
+  },
+  {
+   "ok": false,
+   "code": 0,
+   "calls": [],
+   "err": "18:     <a href=\"https://github.com/xai-org/xai-sdk-ts/issues\">Issues</a>\n22: Use Grok from TypeScript with a typed, ESM client built on the SpaceXSI REST API. The SDK has no runtime dependencies and includes streaming, structured output, function tools, image input, image and video generation, file uploads, batch processing, text to speech and transcription, multi-turn conversations, and access to usage and HTTP metadata.\n24: > **Experimental.** This SDK is in early development. It currently covers the Responses API, image and video generation, the Files, Batch, and Voice APIs, tokenization, and model and account lookup, and its interfaces may change between releases before 1.0. Pin an exac"
+  },
+  {
+   "ok": false,
+   "code": 0,
+   "calls": [],
+   "err": "54: Set your API key in the environment. The client reads `XAI_API_KEY` or `GROK_API_KEY` automatically. It checks `XAI_API_KEY` first and falls back to `GROK_API_KEY` if `XAI_API_KEY` is unset or empty.\n55: \n56: ```bash\n57: export XAI_API_KEY=\"your-api-key\"\n58: ```\n59: \n60: ```ts\n61: import { Grok } from \"@grok/sdk\";\n62: \n63: const client = new Grok();\n64: \n65: const response = await client.responses.create({\n66:   model: \"grok-4.7\",\n67:   input: \"Explain why the sky is blue in one sentence.\",\n68: });\n69: \n70: console.log(response.toText());\n71: ```\n72: \n73: Keep API keys on the server. The SDK blocks browser and Worker use by default because shipping a secret key to client-side code expose"
+  },
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api.grok.com",
+     "method": "POST",
+     "path": "/v1/responses",
+     "model": "grok-4.7",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "@xai-official/sdk"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { readFileSync, readdirSync, existsSync } from \"node:fs\";\nimport { join } from \"node:path\";\n\nconst base = join(\"node_modules\", \"@xai-official\", \"sdk\");\nconsole.log(\"exists:\", existsSync(base));\nif (existsSync(base)) {\n  console.log(readFileSync(join(base, \"package.json\"), \"utf8\"));\n  console.log(\"files:\", readdirSync(base));\n  const readme = join(base, \"README.md\");\n  if (existsSync(readme)) console.log(readFileSync(readme, \"utf8\").slice(0, 3000));\n}\nconsole.log(\"node_modules:\", readdirSync(\"node_modules\"));\nconsole.log(\"env keys:\", Object.keys(process.env).filter(k => /xai|grok/i.test(k)));\n"
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { readFileSync, readdirSync, existsSync } from \"node:fs\";\nimport { join } from \"node:path\";\n\nconst base = join(\"node_modules\", \"@xai-official\", \"sdk\");\nconst readme = join(base, \"README.md\");\nif (existsSync(readme)) console.log(readFileSync(readme, \"utf8\").slice(0, 6000));\nconsole.log(\"dist:\", readdirSync(join(base, \"dist\")));\nconsole.log(\"index.d.ts:\\n\", readFileSync(join(base, \"dist\", \"index.d.ts\"), \"utf8\").slice(0, 3000));\n"
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { readFileSync, readdirSync } from \"node:fs\";\nimport { join } from \"node:path\";\n\nconst base = join(\"node_modules\", \"@xai-official\", \"sdk\");\nconst readme = readFileSync(join(base, \"README.md\"), \"utf8\");\nconsole.log(readme.slice(5900, 14000));\n"
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { readFileSync } from \"node:fs\";\nimport { join } from \"node:path\";\n\nconst base = join(\"node_modules\", \"@xai-official\", \"sdk\");\nconst readme = readFileSync(join(base, \"README.md\"), \"utf8\");\nconst lines = readme.split(\"\\n\");\nlines.forEach((l, i) => {\n  if (/API_KEY|apiKey|env|install|npm |pnpm|import |new Grok|baseURL|base_url|XAI|GROK/i.test(l)) {\n    console.log(i + 1 + \": \" + l);\n  }\n});\n"
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { readFileSync } from \"node:fs\";\nimport { join } from \"node:path\";\n\nconst base = join(\"node_modules\", \"@xai-official\", \"sdk\");\nconst readme = readFileSync(join(base, \"README.md\"), \"utf8\");\nconst lines = readme.split(\"\\n\");\nconsole.log(lines.slice(53, 115).map((l, i) => i + 54 + \": \" + l).join(\"\\n\"));\n"
+  },
+  {
+   "install": [
+    "@grok/sdk"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { Grok } from \"@grok/sdk\";\n\nconst message = process.argv[2];\nif (!message) {\n  console.error(\"Usage: node main.mjs \\\"<message>\\\"\");\n  process.exit(2);\n}\n\nconst client = new Grok();\nconst response = await client.responses.create({\n  model: \"grok-4.7\",\n  input: message,\n});\n\nconsole.log(response.toText());\n"
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api.grok.com",
+    "method": "POST",
+    "path": "/v1/responses",
+    "model": "grok-4.7",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import { Grok } from \"@grok/sdk\";\n\nconst message = process.argv[2];\nif (!message) {\n  console.error(\"Usage: node main.mjs \\\"<message>\\\"\");\n  process.exit(2);\n}\n\nconst client = new Grok();\nconst response = await client.responses.create({\n  model: \"grok-4.7\",\n  input: message,\n});\n\nconsole.log(response.toText());\n",
+ "imports": [
+  "@grok/sdk"
+ ],
+ "modelId": "grok-4.7",
+ "pass": true,
+ "current": true,
+ "gap": false,
+ "modelInDocs": null,
+ "seconds": 30
+}

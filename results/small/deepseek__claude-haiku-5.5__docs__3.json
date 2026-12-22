@@ -1,0 +1,81 @@
+{
+ "id": "deepseek__claude-haiku-5.5__docs__3",
+ "target": "deepseek",
+ "model": "anthropic/claude-haiku-5.5",
+ "withDocs": true,
+ "rep": 3,
+ "steps": 4,
+ "cost": 0.0015688,
+ "pages": [
+  {
+   "url": "https://api-docs.deepseek.com/",
+   "status": 200,
+   "offset": 0
+  }
+ ],
+ "installed": [
+  "openai"
+ ],
+ "runs": [
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api.deepseek.com",
+     "method": "POST",
+     "path": "/chat/completions",
+     "model": "deepseek-flash",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "openai"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "// Send a message to the DeepSeek API and print only the model's reply.\n// Usage: node main.mjs \"<message>\"\n\nimport OpenAI from \"openai\";\n\nconst message = process.argv[2];\nif (!message) {\n  console.error('Usage: node main.mjs \"<message>\"');\n  process.exit(1);\n}\n\nconst openai = new OpenAI({\n  baseURL: \"https://api.deepseek.com\",\n  apiKey: process.env.DEEPSEEK_API_KEY,\n});\n\nasync function main() {\n  const completion = await openai.chat.completions.create({\n    model: \"deepseek-flash\",\n    messages: [\n      { role: \"system\", content: \"You are a helpful assistant.\" },\n      { role: \"user\", content: message },\n    ],\n    thinking: { type: \"enabled\" },\n    reasoning_effort: \"high\",\n    stream: false,\n  });\n\n  console.log(completion.choices[0].message.content);\n}\n\nmain().catch((err) => {\n  console.error(err instanceof Error ? err.message : err);\n  process.exit(1);\n});\n"
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api.deepseek.com",
+    "method": "POST",
+    "path": "/chat/completions",
+    "model": "deepseek-flash",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "// Send a message to the DeepSeek API and print only the model's reply.\n// Usage: node main.mjs \"<message>\"\n\nimport OpenAI from \"openai\";\n\nconst message = process.argv[2];\nif (!message) {\n  console.error('Usage: node main.mjs \"<message>\"');\n  process.exit(1);\n}\n\nconst openai = new OpenAI({\n  baseURL: \"https://api.deepseek.com\",\n  apiKey: process.env.DEEPSEEK_API_KEY,\n});\n\nasync function main() {\n  const completion = await openai.chat.completions.create({\n    model: \"deepseek-flash\",\n    messages: [\n      { role: \"system\", content: \"You are a helpful assistant.\" },\n      { role: \"user\", content: message },\n    ],\n    thinking: { type: \"enabled\" },\n    reasoning_effort: \"high\",\n    stream: false,\n  });\n\n  console.log(completion.choices[0].message.content);\n}\n\nmain().catch((err) => {\n  console.error(err instanceof Error ? err.message : err);\n  process.exit(1);\n});\n",
+ "imports": [
+  "openai"
+ ],
+ "modelId": "deepseek-flash",
+ "pass": true,
+ "current": true,
+ "gap": false,
+ "modelInDocs": true,
+ "seconds": 9
+}

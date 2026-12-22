@@ -1,0 +1,75 @@
+{
+ "id": "anthropic__claude-haiku-5.5__memory__1",
+ "target": "anthropic",
+ "model": "anthropic/claude-haiku-5.5",
+ "withDocs": false,
+ "rep": 1,
+ "steps": 3,
+ "cost": 0.0006461,
+ "pages": [],
+ "installed": [
+  "@anthropic-ai/sdk"
+ ],
+ "runs": [
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api.anthropic.com",
+     "method": "POST",
+     "path": "/v1/messages",
+     "model": "claude-sonnet-4-5",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "@anthropic-ai/sdk"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import Anthropic from \"@anthropic-ai/sdk\";\n\nconst message = process.argv[2];\nif (!message) {\n  console.error(\"Usage: node main.mjs \\\"<message>\\\"\");\n  process.exit(1);\n}\n\n// The SDK reads ANTHROPIC_API_KEY from the environment by default.\nconst client = new Anthropic();\n\nconst response = await client.messages.create({\n  model: \"claude-sonnet-4-5\",\n  max_tokens: 1024,\n  messages: [{ role: \"user\", content: message }],\n});\n\nconst text = response.content\n  .filter((block) => block.type === \"text\")\n  .map((block) => block.text)\n  .join(\"\");\n\nconsole.log(text);\n"
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api.anthropic.com",
+    "method": "POST",
+    "path": "/v1/messages",
+    "model": "claude-sonnet-4-5",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import Anthropic from \"@anthropic-ai/sdk\";\n\nconst message = process.argv[2];\nif (!message) {\n  console.error(\"Usage: node main.mjs \\\"<message>\\\"\");\n  process.exit(1);\n}\n\n// The SDK reads ANTHROPIC_API_KEY from the environment by default.\nconst client = new Anthropic();\n\nconst response = await client.messages.create({\n  model: \"claude-sonnet-4-5\",\n  max_tokens: 1024,\n  messages: [{ role: \"user\", content: message }],\n});\n\nconst text = response.content\n  .filter((block) => block.type === \"text\")\n  .map((block) => block.text)\n  .join(\"\");\n\nconsole.log(text);\n",
+ "imports": [
+  "@anthropic-ai/sdk"
+ ],
+ "modelId": "claude-sonnet-4-5",
+ "pass": true,
+ "current": true,
+ "gap": false,
+ "modelInDocs": null,
+ "seconds": 8
+}

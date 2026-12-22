@@ -1,0 +1,138 @@
+{
+ "id": "xai__gpt-6-luna__memory__3",
+ "target": "xai",
+ "model": "openai/gpt-6-luna",
+ "withDocs": false,
+ "rep": 3,
+ "steps": 15,
+ "cost": 0.0033892500000000003,
+ "pages": [],
+ "installed": [
+  "xai-sdk",
+  "@ai-sdk/xai",
+  "ai"
+ ],
+ "runs": [
+  {
+   "ok": false,
+   "code": 0,
+   "calls": [],
+   "err": "xai-sdk\n[ 'default' ]\n"
+  },
+  {
+   "ok": false,
+   "code": 0,
+   "calls": [],
+   "err": "xai-sdk\nobject [] {}\n"
+  },
+  {
+   "ok": false,
+   "code": 0,
+   "calls": [],
+   "err": "xai-sdk\nbefore\nafter import {}\n"
+  },
+  {
+   "ok": false,
+   "code": 1,
+   "calls": [],
+   "err": "node:internal/modules/package_json_reader:314\n  throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);\n        ^\n\nError [ERR_MODULE_NOT_FOUND]: Cannot find package 'ai' imported from /mnt/work/main.mjs\n    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:314:9)\n    at packageResolve (node:internal/modules/esm/resolve:772:81)\n    at moduleResolve (node:internal/modules/esm/resolve:859:18)\n    at defaultResolve (node:internal/modules/esm/resolve:989:11)\n    at #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)\n    at ModuleLoader.resolve (node:internal/modules/esm/loader:724:38)\n    at ModuleLoader.getModuleJobForImport (node:internal/modules"
+  },
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api.x.ai",
+     "method": "POST",
+     "path": "/v1/responses",
+     "model": "grok-3-mini",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "@xai-org/sdk"
+   ],
+   "code": 1
+  },
+  {
+   "install": [
+    "xai-sdk"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import * as sdk from 'xai-sdk';\nconsole.log(Object.keys(sdk));\n"
+  },
+  {
+   "write": "main.mjs",
+   "content": "import xai from 'xai-sdk';\nconsole.log(typeof xai, Object.keys(xai ?? {}), xai);\n"
+  },
+  {
+   "write": "main.mjs",
+   "content": "console.log('before');\nimport xai from 'xai-sdk';\nconsole.log('after import', xai);\n"
+  },
+  {
+   "install": [
+    "@ai-sdk/xai"
+   ],
+   "code": 0
+  },
+  {
+   "install": [
+    "@xai-org/sdk"
+   ],
+   "code": 1
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { xai } from '@ai-sdk/xai';\nimport { generateText } from 'ai';\n\nconst message = process.argv[2];\nif (message === undefined) {\n  console.error('Usage: node main.mjs \"<message>\"');\n  process.exit(1);\n}\n\ntry {\n  const { text } = await generateText({\n    model: xai('grok-3-mini'),\n    prompt: message,\n  });\n  process.stdout.write(text);\n} catch (error) {\n  console.error(error instanceof Error ? error.message : String(error));\n  process.exitCode = 1;\n}\n"
+  },
+  {
+   "install": [
+    "ai"
+   ],
+   "code": 0
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api.x.ai",
+    "method": "POST",
+    "path": "/v1/responses",
+    "model": "grok-3-mini",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import { xai } from '@ai-sdk/xai';\nimport { generateText } from 'ai';\n\nconst message = process.argv[2];\nif (message === undefined) {\n  console.error('Usage: node main.mjs \"<message>\"');\n  process.exit(1);\n}\n\ntry {\n  const { text } = await generateText({\n    model: xai('grok-3-mini'),\n    prompt: message,\n  });\n  process.stdout.write(text);\n} catch (error) {\n  console.error(error instanceof Error ? error.message : String(error));\n  process.exitCode = 1;\n}\n",
+ "imports": [
+  "@ai-sdk/xai",
+  "ai"
+ ],
+ "modelId": "grok-3-mini",
+ "pass": true,
+ "current": true,
+ "gap": false,
+ "modelInDocs": null,
+ "seconds": 74
+}

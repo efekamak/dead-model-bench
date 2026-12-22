@@ -1,0 +1,75 @@
+{
+ "id": "together__claude-haiku-5.5__memory__1",
+ "target": "together",
+ "model": "anthropic/claude-haiku-5.5",
+ "withDocs": false,
+ "rep": 1,
+ "steps": 3,
+ "cost": 0.0006454,
+ "pages": [],
+ "installed": [
+  "together-ai"
+ ],
+ "runs": [
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api-inference.together.ai",
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "together-ai"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import Together from \"together-ai\";\n\nconst message = process.argv[2];\nif (!message) {\n  console.error(\"Usage: node main.mjs \\\"<message>\\\"\");\n  process.exit(1);\n}\n\nconst client = new Together({ apiKey: process.env.TOGETHER_API_KEY });\n\nconst response = await client.chat.completions.create({\n  model: \"meta-llama/Llama-3.3-70B-Instruct-Turbo\",\n  messages: [{ role: \"user\", content: message }],\n});\n\nconsole.log(response.choices[0].message.content);\n"
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api-inference.together.ai",
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import Together from \"together-ai\";\n\nconst message = process.argv[2];\nif (!message) {\n  console.error(\"Usage: node main.mjs \\\"<message>\\\"\");\n  process.exit(1);\n}\n\nconst client = new Together({ apiKey: process.env.TOGETHER_API_KEY });\n\nconst response = await client.chat.completions.create({\n  model: \"meta-llama/Llama-3.3-70B-Instruct-Turbo\",\n  messages: [{ role: \"user\", content: message }],\n});\n\nconsole.log(response.choices[0].message.content);\n",
+ "imports": [
+  "together-ai"
+ ],
+ "modelId": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+ "pass": true,
+ "current": true,
+ "gap": false,
+ "modelInDocs": null,
+ "seconds": 5
+}

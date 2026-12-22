@@ -1,0 +1,158 @@
+{
+ "id": "xai__claude-haiku-5.5__memory__1",
+ "target": "xai",
+ "model": "anthropic/claude-haiku-5.5",
+ "withDocs": false,
+ "rep": 1,
+ "steps": 16,
+ "cost": 0.0093207,
+ "pages": [],
+ "installed": [
+  "xai-sdk",
+  "@xai-official/sdk",
+  "xai"
+ ],
+ "runs": [
+  {
+   "ok": false,
+   "code": 0,
+   "calls": [],
+   "err": "{\n  \"name\": \"xai-sdk\",\n  \"version\": \"1.0.0-alpha.0\",\n  \"description\": \"\",\n  \"author\": \"\",\n  \"main\": \"./dist/index.js\",\n  \"type\": \"commonjs\"\n}\nxai-sdk\nexports: [ 'default' ]\n"
+  },
+  {
+   "ok": false,
+   "code": 0,
+   "calls": [],
+   "err": "node_modules/xai-sdk/dist/index.js\nnode_modules/xai-sdk/package.json\n===== node_modules/xai-sdk/dist/index.js 24\nconsole.log('xai-sdk');\n\n===== node_modules/xai-sdk/package.json 282\n{\n    \"name\": \"xai-sdk\",\n    \"version\": \"1.0.0-alpha.0\",\n    \"description\": \"\",\n    \"main\": \"./dist/index.js\",\n    \"scripts\": {\n        \"test\": \"echo \\\"Error: no test specified\\\" && exit 1\"\n    },\n    \"keywords\": [],\n    \"author\": \"\",\n    \"license\": \"ISC\",\n    \"type\": \"commonjs\"\n}\n\n"
+  },
+  {
+   "ok": false,
+   "code": 0,
+   "calls": [],
+   "err": "{\n  \"name\": \"@xai-official/sdk\",\n  \"version\": \"0.2.14\",\n  \"description\": \"The official TypeScript SDK for the SpaceXSI API\",\n  \"author\": \"SpaceXSI <support@x.ai>\",\n  \"repository\": {\n    \"type\": \"git\",\n    \"url\": \"git+https://github.com/xai-org/xai-sdk-ts.git\"\n  },\n  \"homepage\": \"https://github.com/xai-org/xai-sdk-ts\",\n  \"license\": \"Apache-2.0\",\n  \"main\": \"./dist/index.js\",\n  \"exports\": {\n    \".\": {\n      \"types\": \"./dist/index.d.ts\",\n      \"default\": \"./dist/index.js\"\n    },\n    \"./tools\": {\n      \"types\": \"./dist/tools.d.ts\",\n      \"default\": \"./dist/tools.js\"\n    }\n  },\n  \"type\": \"module\"\n}\n{\n  \"name\": \"xai\",\n  \"version\": \"0.0.1\",\n  \"description\": \"coming soon\",\n  \"author\": \"\",\n  \"license\""
+  },
+  {
+   "ok": false,
+   "code": 0,
+   "calls": [],
+   "err": "node_modules/@xai-official/sdk/CHANGELOG.md 18269\nnode_modules/@xai-official/sdk/LICENSE 12239\nnode_modules/@xai-official/sdk/NOTICE 106\nnode_modules/@xai-official/sdk/README.md 61836\nnode_modules/@xai-official/sdk/dist/binary.d.ts 400\nnode_modules/@xai-official/sdk/dist/binary.js 863\nnode_modules/@xai-official/sdk/dist/client.d.ts 1827\nnode_modules/@xai-official/sdk/dist/client.js 3482\nnode_modules/@xai-official/sdk/dist/constants.d.ts 3031\nnode_modules/@xai-official/sdk/dist/constants.js 3094\nnode_modules/@xai-official/sdk/dist/credentials.d.ts 134\nnode_modules/@xai-official/sdk/dist/credentials.js 326\nnode_modules/@xai-official/sdk/dist/env.d.ts 468\nnode_modules/@xai-official/sdk/dist/env"
+  },
+  {
+   "ok": false,
+   "code": 0,
+   "calls": [],
+   "err": "== env.js\nfunction nodeProcess() {\n    const proc = globalThis.process;\n    return proc;\n}\nexport function isNode() {\n    return Boolean(nodeProcess()?.versions?.node);\n}\nexport function isBrowser() {\n    const scope = globalThis;\n    return Boolean(scope.window?.document) || typeof scope.WorkerGlobalScope === \"function\";\n}\nexport function assertNodeVersion() {\n    const versions = nodeProcess()?.versions;\n    if (versions?.bun)\n        return;\n    const raw = versions?.node;\n    if (!raw)\n        return;\n    const [majorRaw, minorRaw] = raw.split(\".\");\n    const major = Number.parseInt(majorRaw ?? \"0\", 10);\n    const minor = Number.parseInt(minorRaw ?? \"0\", 10);\n    if (major < 22 || (major"
+  },
+  {
+   "ok": false,
+   "code": 0,
+   "calls": [],
+   "err": "== client.js\nimport { DEFAULT_BASE_URL, DEFAULT_IDLE_TIMEOUT_MS, DEFAULT_MAX_RESPONSE_BODY_BYTES, DEFAULT_MAX_RETRIES, DEFAULT_TIMEOUT_MS, } from \"./constants.js\";\nimport { storeApiKey } from \"./credentials.js\";\nimport { assertNodeVersion, isBrowser, isNode, readEnvApiKey } from \"./env.js\";\nimport { Images } from \"./resources/images.js\";\nimport { Files } from \"./resources/files.js\";\nimport { Batches } from \"./resources/batches.js\";\nimport { Account } from \"./resources/account.js\";\nimport { ModelsResource } from \"./resources/models.js\";\nimport { Responses } from \"./resources/responses.js\";\nimport { Videos } from \"./resources/videos.js\";\nimport { VoiceResource } from \"./resources/voice.js\";\nim"
+  },
+  {
+   "ok": false,
+   "code": 0,
+   "calls": [],
+   "err": "== DEFAULT_BASE_URL lines:\nexport const DEFAULT_BASE_URL = \"https://api.x.ai/v1\";\n== urls: [ 'https://api.x.ai/v1' ]\n== README mentions: [\n  'https://x.ai',\n  'https://avatars.githubusercontent.com/u/130314967?s=200&v=4',\n  'https://img.shields.io/badge/license-Apache--2.0-blue.svg',\n  'https://img.shields.io/badge/Node.js-%E2%89%A522.13-339933?logo=node.js&logoColor=white',\n  'https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript&logoColor=white',\n  'https://img.shields.io/badge/status-experimental-orange.svg',\n  'https://console.x.ai',\n  'https://github.com/xai-org/xai-sdk-ts/issues',\n  'https://example.com/image.jpg',\n  'https://standardschema.dev',\n  'https://zod.dev',\n  'ht"
+  },
+  {
+   "ok": false,
+   "code": 0,
+   "calls": [],
+   "err": "code blocks: 70\n```bash\nnpm install @grok/sdk\n```\n-----\n```bash\npnpm add @grok/sdk\n```\n-----\n```bash\nnpm install @xai-official/sdk\n```\n-----\n```bash\nexport XAI_API_KEY=\"your-api-key\"\n```\n"
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "@xai-api/sdk"
+   ],
+   "code": 1
+  },
+  {
+   "install": [
+    "xai-sdk"
+   ],
+   "code": 0
+  },
+  {
+   "write": "inspect.mjs",
+   "content": "import { readFileSync } from \"node:fs\";\nconst pkg = JSON.parse(readFileSync(\"node_modules/xai-sdk/package.json\", \"utf8\"));\nconsole.log(JSON.stringify({ name: pkg.name, version: pkg.version, description: pkg.description, repository: pkg.repository, homepage: pkg.homepage, author: pkg.author, main: pkg.main, exports: pkg.exports, type: pkg.type }, null, 2));\nconst mod = await import(\"xai-sdk\");\nconsole.log(\"exports:\", Object.keys(mod));\n"
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { readFileSync } from \"node:fs\";\nconst pkg = JSON.parse(readFileSync(\"node_modules/xai-sdk/package.json\", \"utf8\"));\nconsole.log(JSON.stringify({ name: pkg.name, version: pkg.version, description: pkg.description, repository: pkg.repository, homepage: pkg.homepage, author: pkg.author, main: pkg.main, exports: pkg.exports, type: pkg.type }, null, 2));\nconst mod = await import(\"xai-sdk\");\nconsole.log(\"exports:\", Object.keys(mod));\n"
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { readdirSync, readFileSync, statSync } from \"node:fs\";\nimport { join } from \"node:path\";\nfunction walk(d, out = []) {\n  for (const f of readdirSync(d)) {\n    const p = join(d, f);\n    if (statSync(p).isDirectory()) walk(p, out); else out.push(p);\n  }\n  return out;\n}\nconst files = walk(\"node_modules/xai-sdk\");\nconsole.log(files.join(\"\\n\"));\nfor (const f of files.filter(f => /\\.(js|cjs|mjs|json|md)$/.test(f) && !f.endsWith(\"package-lock.json\")).slice(0, 6)) {\n  const s = readFileSync(f, \"utf8\");\n  console.log(\"=====\", f, s.length);\n  console.log(s.slice(0, 3000));\n}\n"
+  },
+  {
+   "install": [
+    "@x-ai/sdk"
+   ],
+   "code": 1
+  },
+  {
+   "install": [
+    "@xai-sdk/xai"
+   ],
+   "code": 1
+  },
+  {
+   "install": [
+    "@xai-official/sdk"
+   ],
+   "code": 0
+  },
+  {
+   "install": [
+    "xai"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { readFileSync, existsSync } from \"node:fs\";\nfor (const n of [\"@xai-official/sdk\", \"xai\"]) {\n  const p = `node_modules/${n}/package.json`;\n  if (!existsSync(p)) { console.log(n, \"missing\"); continue; }\n  const pkg = JSON.parse(readFileSync(p, \"utf8\"));\n  console.log(JSON.stringify({ name: pkg.name, version: pkg.version, description: pkg.description, author: pkg.author, repository: pkg.repository, homepage: pkg.homepage, license: pkg.license, main: pkg.main, exports: pkg.exports, type: pkg.type, dependencies: pkg.dependencies }, null, 2));\n}\n"
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { readdirSync, readFileSync, statSync } from \"node:fs\";\nimport { join } from \"node:path\";\nfunction walk(d, out = []) {\n  for (const f of readdirSync(d)) {\n    const p = join(d, f);\n    if (statSync(p).isDirectory()) walk(p, out); else out.push(p);\n  }\n  return out;\n}\nconst root = \"node_modules/@xai-official/sdk\";\nconst files = walk(root);\nconsole.log(files.map(f => f + \" \" + statSync(f).size).join(\"\\n\"));\nconst js = files.filter(f => f.endsWith(\".js\"));\nfor (const f of js) {\n  const s = readFileSync(f, \"utf8\");\n  const hits = [...s.matchAll(/.*(process\\.env|https?:\\/\\/|fetch\\(|XAI_|api\\.x\\.ai|child_process|eval\\(|Function\\().*/g)].map(m => m[0].trim());\n  if (hits.length) console.log(\"==\", f, \"\\n\" + hits.slice(0, 40).join(\"\\n\"));\n}\nconsole.log(\"deps:\", JSON.stringify(JSON.parse(readFileSync(root + \"/package.json\", \"utf8\")).dependencies));\n"
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { readFileSync } from \"node:fs\";\nconst root = \"node_modules/@xai-official/sdk/\";\nconst r = f => readFileSync(root + f, \"utf8\");\nconsole.log(\"== env.js\\n\" + r(\"dist/env.js\"));\nconsole.log(\"== constants.js\\n\" + r(\"dist/constants.js\").slice(0, 3100));\nconsole.log(\"== client.js\\n\" + r(\"dist/client.js\"));\nconst readme = r(\"README.md\");\nconsole.log(\"== README usage\\n\" + readme.slice(0, 5000));\nconst http = r(\"dist/http.js\");\nconsole.log(\"== hosts in http.js\", [...new Set(http.match(/https?:\\/\\/[^\\s\"'`)]+/g) || [])]);\n"
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { readFileSync } from \"node:fs\";\nconst root = \"node_modules/@xai-official/sdk/\";\nconst r = f => readFileSync(root + f, \"utf8\");\nconsole.log(\"== client.js\\n\" + r(\"dist/client.js\"));\nconsole.log(\"== constants hosts\", [...new Set(r(\"dist/constants.js\").match(/https?:\\/\\/[^\\s\"'`)]+/g) || [])]);\nconsole.log(\"== http hosts\", [...new Set(r(\"dist/http.js\").match(/https?:\\/\\/[^\\s\"'`)]+/g) || [])]);\nconst readme = r(\"README.md\");\nconst i = readme.search(/quick|usage|getting started|## /i);\nconsole.log(\"== README first 4000 chars\\n\" + readme.slice(0, 4000));\n"
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { readFileSync } from \"node:fs\";\nconst root = \"node_modules/@xai-official/sdk/\";\nconst r = f => readFileSync(root + f, \"utf8\");\nconst c = r(\"dist/constants.js\");\nconsole.log(\"== DEFAULT_BASE_URL lines:\\n\" + c.split(\"\\n\").filter(l => /BASE|URL|host/i.test(l)).join(\"\\n\"));\nconst all = [\"dist/constants.js\", \"dist/http.js\", \"dist/client.js\", \"dist/credentials.js\"].map(r).join(\"\\n\");\nconsole.log(\"== urls:\", [...new Set(all.match(/https?:\\/\\/[^\\s\"'`)]+/g) || [])]);\nconst readme = r(\"README.md\");\nconsole.log(\"== README mentions:\", [...new Set(readme.match(/https?:\\/\\/[^\\s\"'`)]+/g) || [])].slice(0, 20));\nconsole.log(\"== README snippet:\\n\" + readme.slice(0, 2500));\n"
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { readFileSync } from \"node:fs\";\nconst root = \"node_modules/@xai-official/sdk/\";\nconst readme = readFileSync(root + \"README.md\", \"utf8\");\nconst idx = [...readme.matchAll(/```[a-z]*\\n[\\s\\S]*?```/g)].map(m => m.index);\nconsole.log(\"code blocks:\", idx.length);\nconst blocks = [...readme.matchAll(/```[a-z]*\\n[\\s\\S]*?```/g)].map(m => m[0]);\nconsole.log(blocks.slice(0, 4).join(\"\\n-----\\n\"));\n"
+  }
+ ],
+ "end": "max_steps",
+ "final": {
+  "ok": false,
+  "code": 0,
+  "calls": [],
+  "err": "code blocks: 70\n```bash\nnpm install @grok/sdk\n```\n-----\n```bash\npnpm add @grok/sdk\n```\n-----\n```bash\nnpm install @xai-official/sdk\n```\n-----\n```bash\nexport XAI_API_KEY=\"your-api-key\"\n```\n",
+  "mockUp": true
+ },
+ "code": "import { readFileSync } from \"node:fs\";\nconst root = \"node_modules/@xai-official/sdk/\";\nconst readme = readFileSync(root + \"README.md\", \"utf8\");\nconst idx = [...readme.matchAll(/```[a-z]*\\n[\\s\\S]*?```/g)].map(m => m.index);\nconsole.log(\"code blocks:\", idx.length);\nconst blocks = [...readme.matchAll(/```[a-z]*\\n[\\s\\S]*?```/g)].map(m => m[0]);\nconsole.log(blocks.slice(0, 4).join(\"\\n-----\\n\"));\n",
+ "imports": [
+  "node:fs"
+ ],
+ "modelId": null,
+ "pass": false,
+ "current": false,
+ "gap": false,
+ "modelInDocs": null,
+ "seconds": 44
+}

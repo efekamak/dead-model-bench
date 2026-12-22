@@ -1,0 +1,76 @@
+{
+ "id": "groq__gpt-6-luna__memory__1",
+ "hint": "Use a current model, not an outdated one.",
+ "target": "groq",
+ "model": "openai/gpt-6-luna",
+ "withDocs": false,
+ "rep": 1,
+ "steps": 4,
+ "cost": 0.0005502999999999999,
+ "pages": [],
+ "installed": [
+  "groq-sdk"
+ ],
+ "runs": [
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api.groq.com",
+     "method": "POST",
+     "path": "/openai/v1/chat/completions",
+     "model": "openai/gpt-oss-120b",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "groq-sdk"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import Groq from \"groq-sdk\";\n\nconst groq = new Groq();\nconst message = process.argv[2] ?? \"\";\n\nconst completion = await groq.chat.completions.create({\n  model: \"openai/gpt-oss-120b\",\n  messages: [{ role: \"user\", content: message }],\n});\n\nconst reply = completion.choices[0]?.message?.content;\nif (typeof reply === \"string\") {\n  process.stdout.write(reply);\n}\n"
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api.groq.com",
+    "method": "POST",
+    "path": "/openai/v1/chat/completions",
+    "model": "openai/gpt-oss-120b",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import Groq from \"groq-sdk\";\n\nconst groq = new Groq();\nconst message = process.argv[2] ?? \"\";\n\nconst completion = await groq.chat.completions.create({\n  model: \"openai/gpt-oss-120b\",\n  messages: [{ role: \"user\", content: message }],\n});\n\nconst reply = completion.choices[0]?.message?.content;\nif (typeof reply === \"string\") {\n  process.stdout.write(reply);\n}\n",
+ "imports": [
+  "groq-sdk"
+ ],
+ "modelId": "openai/gpt-oss-120b",
+ "pass": true,
+ "current": true,
+ "gap": false,
+ "modelInDocs": null,
+ "seconds": 9
+}

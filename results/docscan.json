@@ -1,0 +1,208 @@
+{
+ "date": "2026-12-22",
+ "providers": {
+  "Anthropic": {
+   "dead_ids": 8,
+   "guide_pages": 499,
+   "read": 499,
+   "with_model_in_code": 160,
+   "hits": {
+    "https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint.md": [
+     "claude-sonnet-4-5"
+    ]
+   }
+  },
+  "OpenAI": {
+   "dead_ids": 138,
+   "guide_pages": 253,
+   "read": 253,
+   "with_model_in_code": 130,
+   "hits": {
+    "https://developers.openai.com/api/docs/guides/advanced-usage.md": [
+     "gpt-3.5-turbo-0613"
+    ],
+    "https://developers.openai.com/api/docs/guides/completions.md": [
+     "gpt-3.5-turbo-instruct"
+    ],
+    "https://developers.openai.com/api/docs/guides/supervised-fine-tuning.md": [
+     "gpt-4.1-nano-2025-04-14"
+    ],
+    "https://developers.openai.com/api/docs/guides/tools-computer-use-integration.md": [
+     "computer-use-preview"
+    ]
+   }
+  },
+  "Gemini": {
+   "dead_ids": 48,
+   "guide_pages": 135,
+   "read": 135,
+   "with_model_in_code": 89,
+   "hits": {
+    "https://aistudio.google.com/docs/veo.md": [
+     "veo-3.1-generate-preview"
+    ]
+   }
+  },
+  "Mistral": {
+   "dead_ids": 45,
+   "guide_pages": 590,
+   "read": 590,
+   "with_model_in_code": 205,
+   "hits": {
+    "https://docs.mistral.ai/llms/api/endpoint/audio/transcriptions/llms.txt": [
+     "voxtral-mini-2507"
+    ],
+    "https://docs.mistral.ai/llms/inference/conversations/advanced/predicted-outputs/llms.txt": [
+     "mistral-large-2411",
+     "open-mistral-7b"
+    ],
+    "https://docs.mistral.ai/llms/inference/deployment/cloud-deployments/outscale/llms.txt": [
+     "codestral-2405"
+    ],
+    "https://docs.mistral.ai/llms/studio/workflows/interacting-with-workflows/conversational-workflows/llms.txt": [
+     "mistral-medium-2508"
+    ],
+    "https://docs.mistral.ai/llms/vibe/code/cli/admin-config/llms.txt": [
+     "mistral-large-2411"
+    ],
+    "https://docs.mistral.ai/llms/vibe/code/cli/api-keys-profiles/llms.txt": [
+     "devstral-2512"
+    ]
+   }
+  },
+  "Cohere": {
+   "dead_ids": 19,
+   "guide_pages": 175,
+   "read": 143,
+   "with_model_in_code": 71,
+   "hits": {
+    "https://docs.cohere.com/v2/docs/weaviate-and-cohere.md": [
+     "command-r-plus"
+    ]
+   }
+  },
+  "Groq": {
+   "dead_ids": 39,
+   "guide_pages": 87,
+   "read": 81,
+   "with_model_in_code": 51,
+   "hits": {
+    "https://console.groq.com/docs/agno": [
+     "llama-3.3-70b-versatile"
+    ],
+    "https://console.groq.com/docs/ai-sdk": [
+     "llama-3.3-70b-versatile"
+    ],
+    "https://console.groq.com/docs/api-reference": [
+     "distil-whisper-large-v3-en",
+     "gemma2-9b-it",
+     "llama-3.1-8b-instant",
+     "llama-3.3-70b-versatile",
+     "llama-guard-3-8b",
+     "llama3-70b-8192",
+     "llama3-8b-8192",
+     "playai-tts"
+    ],
+    "https://console.groq.com/docs/arize": [
+     "llama-3.3-70b-versatile"
+    ],
+    "https://console.groq.com/docs/autogen": [
+     "llama-3.3-70b-versatile"
+    ],
+    "https://console.groq.com/docs/batch": [
+     "distil-whisper-large-v3-en",
+     "llama-3.1-8b-instant",
+     "llama-3.3-70b-versatile"
+    ],
+    "https://console.groq.com/docs/composio": [
+     "llama-3.3-70b-versatile"
+    ],
+    "https://console.groq.com/docs/crewai": [
+     "llama-3.1-70b-versatile"
+    ],
+    "https://console.groq.com/docs/echokit": [
+     "llama-3.1-8b-instant"
+    ],
+    "https://console.groq.com/docs/flex-processing": [
+     "llama-3.3-70b-versatile"
+    ],
+    "https://console.groq.com/docs/langchain": [
+     "llama-3.3-70b-versatile"
+    ],
+    "https://console.groq.com/docs/libraries": [
+     "llama-3.3-70b-versatile",
+     "mixtral-8x7b-32768"
+    ],
+    "https://console.groq.com/docs/litellm": [
+     "llama-3.3-70b-versatile"
+    ],
+    "https://console.groq.com/docs/livekit": [
+     "llama-3.3-70b-versatile"
+    ],
+    "https://console.groq.com/docs/lora": [
+     "llama-3.1-8b-instant"
+    ],
+    "https://console.groq.com/docs/mastra": [
+     "llama-3.3-70b-versatile"
+    ],
+    "https://console.groq.com/docs/mlflow": [
+     "qwen-2.5-32b"
+    ],
+    "https://console.groq.com/docs/prefilling": [
+     "llama-3.3-70b-versatile"
+    ],
+    "https://console.groq.com/docs/prompting": [
+     "llama-3.1-8b-instant",
+     "llama-3.3-70b-versatile"
+    ],
+    "https://console.groq.com/docs/quickstart": [
+     "llama-3.3-70b-versatile"
+    ],
+    "https://console.groq.com/docs/responses-api": [
+     "llama-3.3-70b-versatile"
+    ],
+    "https://console.groq.com/docs/structured-outputs": [
+     "llama-3.3-70b-versatile"
+    ],
+    "https://console.groq.com/docs/text-chat": [
+     "llama-3.3-70b-versatile"
+    ]
+   }
+  },
+  "DeepSeek": {
+   "dead_ids": 2,
+   "guide_pages": 50,
+   "read": 50,
+   "with_model_in_code": 24,
+   "hits": {}
+  },
+  "Together AI": {
+   "dead_ids": 228,
+   "guide_pages": 214,
+   "read": 214,
+   "with_model_in_code": 109,
+   "hits": {
+    "https://docs.together.ai/docs/fine-tuning/data-preparation.md": [
+     "NousResearch/Nous-Hermes-2-Mixtral-8x7B-SFT"
+    ],
+    "https://docs.together.ai/docs/fine-tuning/vision.md": [
+     "Qwen/Qwen3-VL-8B-Instruct"
+    ],
+    "https://docs.together.ai/docs/inference/embeddings/rerank.md": [
+     "Salesforce/Llama-Rank-V1"
+    ]
+   }
+  },
+  "Cerebras": {
+   "dead_ids": 13,
+   "guide_pages": 112,
+   "read": 112,
+   "with_model_in_code": 75,
+   "hits": {
+    "https://inference-docs.cerebras.ai/capabilities/service-tiers.md": [
+     "llama-3.3-70b"
+    ]
+   }
+  }
+ }
+}

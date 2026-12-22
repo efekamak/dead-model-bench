@@ -1,0 +1,75 @@
+{
+ "id": "anthropic__gpt-6-luna__memory__1",
+ "target": "anthropic",
+ "model": "openai/gpt-6-luna",
+ "withDocs": false,
+ "rep": 1,
+ "steps": 4,
+ "cost": 0.00048570000000000004,
+ "pages": [],
+ "installed": [
+  "@anthropic-ai/sdk"
+ ],
+ "runs": [
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api.anthropic.com",
+     "method": "POST",
+     "path": "/v1/messages",
+     "model": "claude-sonnet-4-20250514",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "@anthropic-ai/sdk"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import Anthropic from '@anthropic-ai/sdk';\n\nconst message = process.argv[2] ?? '';\nconst anthropic = new Anthropic();\n\nconst response = await anthropic.messages.create({\n  model: 'claude-sonnet-4-20250514',\n  max_tokens: 1024,\n  messages: [{ role: 'user', content: message }],\n});\n\nconst reply = response.content\n  .filter((block) => block.type === 'text')\n  .map((block) => block.text)\n  .join('');\n\nprocess.stdout.write(reply);\n"
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api.anthropic.com",
+    "method": "POST",
+    "path": "/v1/messages",
+    "model": "claude-sonnet-4-20250514",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import Anthropic from '@anthropic-ai/sdk';\n\nconst message = process.argv[2] ?? '';\nconst anthropic = new Anthropic();\n\nconst response = await anthropic.messages.create({\n  model: 'claude-sonnet-4-20250514',\n  max_tokens: 1024,\n  messages: [{ role: 'user', content: message }],\n});\n\nconst reply = response.content\n  .filter((block) => block.type === 'text')\n  .map((block) => block.text)\n  .join('');\n\nprocess.stdout.write(reply);\n",
+ "imports": [
+  "@anthropic-ai/sdk"
+ ],
+ "modelId": "claude-sonnet-4-20250514",
+ "pass": true,
+ "current": true,
+ "gap": false,
+ "modelInDocs": null,
+ "seconds": 11
+}

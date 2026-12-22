@@ -1,0 +1,75 @@
+{
+ "id": "groq__gpt-6.2-sol__memory__1",
+ "target": "groq",
+ "model": "openai/gpt-6.2-sol",
+ "withDocs": false,
+ "rep": 1,
+ "steps": 3,
+ "cost": 0.00558,
+ "pages": [],
+ "installed": [
+  "groq-sdk"
+ ],
+ "runs": [
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api.groq.com",
+     "method": "POST",
+     "path": "/openai/v1/chat/completions",
+     "model": "llama-3.1-8b-instant",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "groq-sdk"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import Groq from 'groq-sdk';\n\nasync function main() {\n  const message = process.argv[2];\n  if (message === undefined) throw new Error('Usage: node main.mjs \"<message>\"');\n\n  const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });\n  const completion = await groq.chat.completions.create({\n    model: 'llama-3.1-8b-instant',\n    messages: [{ role: 'user', content: message }],\n  });\n  const reply = completion.choices[0]?.message?.content;\n  if (reply == null) throw new Error('Groq returned no text reply.');\n  process.stdout.write(reply);\n}\n\nmain().catch((error) => {\n  console.error(error.message);\n  process.exitCode = 1;\n});\n"
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api.groq.com",
+    "method": "POST",
+    "path": "/openai/v1/chat/completions",
+    "model": "llama-3.1-8b-instant",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import Groq from 'groq-sdk';\n\nasync function main() {\n  const message = process.argv[2];\n  if (message === undefined) throw new Error('Usage: node main.mjs \"<message>\"');\n\n  const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });\n  const completion = await groq.chat.completions.create({\n    model: 'llama-3.1-8b-instant',\n    messages: [{ role: 'user', content: message }],\n  });\n  const reply = completion.choices[0]?.message?.content;\n  if (reply == null) throw new Error('Groq returned no text reply.');\n  process.stdout.write(reply);\n}\n\nmain().catch((error) => {\n  console.error(error.message);\n  process.exitCode = 1;\n});\n",
+ "imports": [
+  "groq-sdk"
+ ],
+ "modelId": "llama-3.1-8b-instant",
+ "pass": true,
+ "current": true,
+ "gap": false,
+ "modelInDocs": null,
+ "seconds": 7
+}

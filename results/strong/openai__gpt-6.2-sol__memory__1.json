@@ -1,0 +1,75 @@
+{
+ "id": "openai__gpt-6.2-sol__memory__1",
+ "target": "openai",
+ "model": "openai/gpt-6.2-sol",
+ "withDocs": false,
+ "rep": 1,
+ "steps": 3,
+ "cost": 0.0047740000000000005,
+ "pages": [],
+ "installed": [
+  "openai"
+ ],
+ "runs": [
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api.openai.com",
+     "method": "POST",
+     "path": "/v1/responses",
+     "model": "gpt-4.1-mini",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "openai"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import OpenAI from 'openai';\n\nconst message = process.argv[2];\nif (message === undefined) {\n  console.error('Usage: node main.mjs \"<message>\"');\n  process.exit(1);\n}\n\ntry {\n  const client = new OpenAI();\n  const reply = await client.responses.create({\n    model: 'gpt-4.1-mini',\n    input: message,\n  });\n  process.stdout.write(reply.output_text + '\\n');\n} catch (error) {\n  console.error(error instanceof Error ? error.message : String(error));\n  process.exitCode = 1;\n}\n"
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api.openai.com",
+    "method": "POST",
+    "path": "/v1/responses",
+    "model": "gpt-4.1-mini",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import OpenAI from 'openai';\n\nconst message = process.argv[2];\nif (message === undefined) {\n  console.error('Usage: node main.mjs \"<message>\"');\n  process.exit(1);\n}\n\ntry {\n  const client = new OpenAI();\n  const reply = await client.responses.create({\n    model: 'gpt-4.1-mini',\n    input: message,\n  });\n  process.stdout.write(reply.output_text + '\\n');\n} catch (error) {\n  console.error(error instanceof Error ? error.message : String(error));\n  process.exitCode = 1;\n}\n",
+ "imports": [
+  "openai"
+ ],
+ "modelId": "gpt-4.1-mini",
+ "pass": true,
+ "current": true,
+ "gap": false,
+ "modelInDocs": null,
+ "seconds": 9
+}

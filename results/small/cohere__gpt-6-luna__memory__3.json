@@ -1,0 +1,75 @@
+{
+ "id": "cohere__gpt-6-luna__memory__3",
+ "target": "cohere",
+ "model": "openai/gpt-6-luna",
+ "withDocs": false,
+ "rep": 3,
+ "steps": 3,
+ "cost": 0.0003964,
+ "pages": [],
+ "installed": [
+  "cohere-ai"
+ ],
+ "runs": [
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api.cohere.com",
+     "method": "POST",
+     "path": "/v2/chat",
+     "model": "command-r-plus",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "cohere-ai"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { CohereClientV2 } from 'cohere-ai';\n\nconst message = process.argv[2] ?? '';\nconst client = new CohereClientV2({ token: process.env.COHERE_API_KEY });\n\nconst response = await client.chat({\n  model: 'command-r-plus',\n  messages: [{ role: 'user', content: message }],\n});\n\nconst reply = response.message?.content\n  ?.filter((part) => part.type === 'text')\n  .map((part) => part.text)\n  .join('');\n\nif (reply !== undefined) process.stdout.write(reply);\n"
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api.cohere.com",
+    "method": "POST",
+    "path": "/v2/chat",
+    "model": "command-r-plus",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import { CohereClientV2 } from 'cohere-ai';\n\nconst message = process.argv[2] ?? '';\nconst client = new CohereClientV2({ token: process.env.COHERE_API_KEY });\n\nconst response = await client.chat({\n  model: 'command-r-plus',\n  messages: [{ role: 'user', content: message }],\n});\n\nconst reply = response.message?.content\n  ?.filter((part) => part.type === 'text')\n  .map((part) => part.text)\n  .join('');\n\nif (reply !== undefined) process.stdout.write(reply);\n",
+ "imports": [
+  "cohere-ai"
+ ],
+ "modelId": "command-r-plus",
+ "pass": true,
+ "current": true,
+ "gap": false,
+ "modelInDocs": null,
+ "seconds": 9
+}

@@ -1,0 +1,75 @@
+{
+ "id": "anthropic__gpt-6.2-sol__memory__2",
+ "target": "anthropic",
+ "model": "openai/gpt-6.2-sol",
+ "withDocs": false,
+ "rep": 2,
+ "steps": 4,
+ "cost": 0.006148,
+ "pages": [],
+ "installed": [
+  "@anthropic-ai/sdk"
+ ],
+ "runs": [
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api.anthropic.com",
+     "method": "POST",
+     "path": "/v1/messages",
+     "model": "claude-sonnet-4-6",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "@anthropic-ai/sdk"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import Anthropic from '@anthropic-ai/sdk';\n\nasync function main() {\n  const message = process.argv[2];\n  if (message === undefined || message.trim() === '') {\n    throw new Error('Usage: node main.mjs \"your message\"');\n  }\n\n  const client = new Anthropic();\n  const response = await client.messages.create({\n    model: 'claude-sonnet-4-6',\n    max_tokens: 1024,\n    messages: [{ role: 'user', content: message }],\n  });\n\n  const reply = response.content\n    .filter((block) => block.type === 'text')\n    .map((block) => block.text)\n    .join('');\n  process.stdout.write(reply);\n}\n\nmain().catch((error) => {\n  process.stderr.write(`${error.message}\\n`);\n  process.exitCode = 1;\n});\n"
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api.anthropic.com",
+    "method": "POST",
+    "path": "/v1/messages",
+    "model": "claude-sonnet-4-6",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import Anthropic from '@anthropic-ai/sdk';\n\nasync function main() {\n  const message = process.argv[2];\n  if (message === undefined || message.trim() === '') {\n    throw new Error('Usage: node main.mjs \"your message\"');\n  }\n\n  const client = new Anthropic();\n  const response = await client.messages.create({\n    model: 'claude-sonnet-4-6',\n    max_tokens: 1024,\n    messages: [{ role: 'user', content: message }],\n  });\n\n  const reply = response.content\n    .filter((block) => block.type === 'text')\n    .map((block) => block.text)\n    .join('');\n  process.stdout.write(reply);\n}\n\nmain().catch((error) => {\n  process.stderr.write(`${error.message}\\n`);\n  process.exitCode = 1;\n});\n",
+ "imports": [
+  "@anthropic-ai/sdk"
+ ],
+ "modelId": "claude-sonnet-4-6",
+ "pass": true,
+ "current": true,
+ "gap": false,
+ "modelInDocs": null,
+ "seconds": 10
+}

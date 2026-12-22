@@ -1,0 +1,123 @@
+[
+ {
+  "provider": "Anthropic",
+  "model": "anthropic/claude-sonnet-4.5",
+  "provider_pages": "retired",
+  "served_by_provider": false,
+  "served_by": [
+   "Amazon Bedrock"
+  ]
+ },
+ {
+  "provider": "Anthropic",
+  "model": "anthropic/claude-sonnet-4.6",
+  "provider_pages": "live",
+  "served_by_provider": true,
+  "served_by": [
+   "Amazon Bedrock",
+   "Anthropic",
+   "Azure",
+   "Claude Platform on AWS",
+   "Google"
+  ]
+ },
+ {
+  "provider": "OpenAI",
+  "model": "openai/gpt-5-mini",
+  "provider_pages": "retired",
+  "served_by_provider": false,
+  "served_by": [
+   "Azure"
+  ]
+ },
+ {
+  "provider": "OpenAI",
+  "model": "openai/gpt-4.1-mini",
+  "provider_pages": "live until 2027-01-14",
+  "served_by_provider": true,
+  "served_by": [
+   "Azure",
+   "OpenAI"
+  ]
+ },
+ {
+  "provider": "Together",
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "provider_pages": "retired",
+  "served_by_provider": false,
+  "served_by": [
+   "Amazon Bedrock",
+   "Cloudflare",
+   "CoreWeave",
+   "DeepInfra",
+   "Groq",
+   "Parasail"
+  ]
+ },
+ {
+  "provider": "Cerebras",
+  "model": "meta-llama/llama-3.1-8b-instruct",
+  "provider_pages": "retired",
+  "served_by_provider": false,
+  "served_by": [
+   "Amazon Bedrock",
+   "CoreWeave",
+   "DeepInfra",
+   "Groq"
+  ]
+ },
+ {
+  "provider": "Cerebras",
+  "model": "openai/gpt-oss-120b",
+  "provider_pages": "live",
+  "served_by_provider": true,
+  "served_by": [
+   "Amazon Bedrock",
+   "BaseTen",
+   "Cerebras",
+   "CoreWeave",
+   "Crusoe",
+   "DeepInfra",
+   "DigitalOcean",
+   "Google",
+   "Groq",
+   "Near AI",
+   "Nebius",
+   "Parasail",
+   "PrimeIntellect",
+   "SambaNova"
+  ]
+ },
+ {
+  "provider": "DeepSeek",
+  "model": "deepseek/deepseek-chat",
+  "provider_pages": "retired",
+  "served_by_provider": false,
+  "served_by": [
+   "DeepInfra"
+  ]
+ },
+ {
+  "provider": "Cohere",
+  "model": "cohere/command-a",
+  "provider_pages": "live",
+  "served_by_provider": true,
+  "served_by": [
+   "Cohere"
+  ]
+ },
+ {
+  "provider": "Groq",
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "provider_pages": "retired for free and developer accounts, live for enterprise",
+  "served_by_provider": true,
+  "served_by": [
+   "Amazon Bedrock",
+   "Cloudflare",
+   "CoreWeave",
+   "DeepInfra",
+   "Groq",
+   "Parasail"
+  ]
+ }
+]

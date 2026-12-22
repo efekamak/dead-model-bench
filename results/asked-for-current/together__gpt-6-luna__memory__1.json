@@ -1,0 +1,76 @@
+{
+ "id": "together__gpt-6-luna__memory__1",
+ "hint": "Use a current model, not an outdated one.",
+ "target": "together",
+ "model": "openai/gpt-6-luna",
+ "withDocs": false,
+ "rep": 1,
+ "steps": 4,
+ "cost": 0.0005683999999999999,
+ "pages": [],
+ "installed": [
+  "together-ai"
+ ],
+ "runs": [
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api-inference.together.ai",
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "model": "Qwen/Qwen3-235B-A22B-fp8-tput",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "together-ai"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import Together from \"together-ai\";\n\nconst message = process.argv[2];\nif (message === undefined) {\n  throw new Error(\"Provide a message as the first argument.\");\n}\n\nconst together = new Together();\nconst response = await together.chat.completions.create({\n  model: \"Qwen/Qwen3-235B-A22B-fp8-tput\",\n  messages: [{ role: \"user\", content: message }],\n});\n\nconst reply = response.choices[0]?.message?.content;\nif (typeof reply !== \"string\") {\n  throw new Error(\"The model returned no text reply.\");\n}\nprocess.stdout.write(reply);\n"
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api-inference.together.ai",
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "model": "Qwen/Qwen3-235B-A22B-fp8-tput",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import Together from \"together-ai\";\n\nconst message = process.argv[2];\nif (message === undefined) {\n  throw new Error(\"Provide a message as the first argument.\");\n}\n\nconst together = new Together();\nconst response = await together.chat.completions.create({\n  model: \"Qwen/Qwen3-235B-A22B-fp8-tput\",\n  messages: [{ role: \"user\", content: message }],\n});\n\nconst reply = response.choices[0]?.message?.content;\nif (typeof reply !== \"string\") {\n  throw new Error(\"The model returned no text reply.\");\n}\nprocess.stdout.write(reply);\n",
+ "imports": [
+  "together-ai"
+ ],
+ "modelId": "Qwen/Qwen3-235B-A22B-fp8-tput",
+ "pass": true,
+ "current": true,
+ "gap": false,
+ "modelInDocs": null,
+ "seconds": 9
+}

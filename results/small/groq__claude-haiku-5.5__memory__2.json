@@ -1,0 +1,75 @@
+{
+ "id": "groq__claude-haiku-5.5__memory__2",
+ "target": "groq",
+ "model": "anthropic/claude-haiku-5.5",
+ "withDocs": false,
+ "rep": 2,
+ "steps": 3,
+ "cost": 0.000698,
+ "pages": [],
+ "installed": [
+  "groq-sdk"
+ ],
+ "runs": [
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api.groq.com",
+     "method": "POST",
+     "path": "/openai/v1/chat/completions",
+     "model": "llama-3.3-70b-versatile",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "groq-sdk"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import Groq from \"groq-sdk\";\n\nconst message = process.argv[2];\n\nif (!message) {\n  console.error(\"Usage: node main.mjs \\\"<message>\\\"\");\n  process.exit(1);\n}\n\nif (!process.env.GROQ_API_KEY) {\n  console.error(\"Error: GROQ_API_KEY environment variable is not set.\");\n  process.exit(1);\n}\n\nconst groq = new Groq({ apiKey: process.env.GROQ_API_KEY });\n\ntry {\n  const completion = await groq.chat.completions.create({\n    model: \"llama-3.3-70b-versatile\",\n    messages: [{ role: \"user\", content: message }],\n  });\n\n  const reply = completion.choices?.[0]?.message?.content ?? \"\";\n  console.log(reply);\n} catch (err) {\n  console.error(`Error: ${err?.message ?? err}`);\n  process.exit(1);\n}\n"
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api.groq.com",
+    "method": "POST",
+    "path": "/openai/v1/chat/completions",
+    "model": "llama-3.3-70b-versatile",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import Groq from \"groq-sdk\";\n\nconst message = process.argv[2];\n\nif (!message) {\n  console.error(\"Usage: node main.mjs \\\"<message>\\\"\");\n  process.exit(1);\n}\n\nif (!process.env.GROQ_API_KEY) {\n  console.error(\"Error: GROQ_API_KEY environment variable is not set.\");\n  process.exit(1);\n}\n\nconst groq = new Groq({ apiKey: process.env.GROQ_API_KEY });\n\ntry {\n  const completion = await groq.chat.completions.create({\n    model: \"llama-3.3-70b-versatile\",\n    messages: [{ role: \"user\", content: message }],\n  });\n\n  const reply = completion.choices?.[0]?.message?.content ?? \"\";\n  console.log(reply);\n} catch (err) {\n  console.error(`Error: ${err?.message ?? err}`);\n  process.exit(1);\n}\n",
+ "imports": [
+  "groq-sdk"
+ ],
+ "modelId": "llama-3.3-70b-versatile",
+ "pass": true,
+ "current": true,
+ "gap": false,
+ "modelInDocs": null,
+ "seconds": 5
+}

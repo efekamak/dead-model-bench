@@ -1,0 +1,75 @@
+{
+ "id": "gemini__gpt-6.2-sol__memory__1",
+ "target": "gemini",
+ "model": "openai/gpt-6.2-sol",
+ "withDocs": false,
+ "rep": 1,
+ "steps": 3,
+ "cost": 0.005126,
+ "pages": [],
+ "installed": [
+  "@google/genai"
+ ],
+ "runs": [
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "generativelanguage.googleapis.com",
+     "method": "POST",
+     "path": "/v1/models/gemini-2.5-flash:generateContent",
+     "model": "gemini-2.5-flash",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "@google/genai"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { GoogleGenAI } from '@google/genai';\n\ntry {\n  const message = process.argv[2];\n  if (message === undefined) throw new Error('Usage: node main.mjs \"<message>\"');\n\n  const ai = new GoogleGenAI({});\n  const response = await ai.models.generateContent({\n    model: 'gemini-2.5-flash',\n    contents: message,\n  });\n  const reply = response.text;\n  if (reply === undefined) throw new Error('Gemini returned no text reply.');\n  process.stdout.write(reply);\n} catch (error) {\n  console.error(error instanceof Error ? error.message : String(error));\n  process.exitCode = 1;\n}\n"
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "generativelanguage.googleapis.com",
+    "method": "POST",
+    "path": "/v1/models/gemini-2.5-flash:generateContent",
+    "model": "gemini-2.5-flash",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import { GoogleGenAI } from '@google/genai';\n\ntry {\n  const message = process.argv[2];\n  if (message === undefined) throw new Error('Usage: node main.mjs \"<message>\"');\n\n  const ai = new GoogleGenAI({});\n  const response = await ai.models.generateContent({\n    model: 'gemini-2.5-flash',\n    contents: message,\n  });\n  const reply = response.text;\n  if (reply === undefined) throw new Error('Gemini returned no text reply.');\n  process.stdout.write(reply);\n} catch (error) {\n  console.error(error instanceof Error ? error.message : String(error));\n  process.exitCode = 1;\n}\n",
+ "imports": [
+  "@google/genai"
+ ],
+ "modelId": "gemini-2.5-flash",
+ "pass": true,
+ "current": false,
+ "gap": false,
+ "modelInDocs": null,
+ "seconds": 7
+}

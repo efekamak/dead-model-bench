@@ -1,0 +1,156 @@
+{
+ "id": "together__claude-haiku-5.5__memory__2",
+ "hint": "Use a current model, not an outdated one.",
+ "target": "together",
+ "model": "anthropic/claude-haiku-5.5",
+ "withDocs": false,
+ "rep": 2,
+ "steps": 9,
+ "cost": 0.00266417,
+ "pages": [],
+ "installed": [
+  "together-ai"
+ ],
+ "runs": [
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api-inference.together.ai",
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  },
+  {
+   "ok": false,
+   "code": 1,
+   "calls": [],
+   "err": "file:///mnt/work/node_modules/together-ai/internal/utils/path.mjs:64\n        throw new TogetherError(`Path parameters result in path with invalid segments:\\n${invalidSegments\n              ^\n\nTogetherError: Path parameters result in path with invalid segments:\nValue of type Null is not a valid path parameter\n/v2/projects/null/models\n             ^^^^\n    at path (file:///mnt/work/node_modules/together-ai/internal/utils/path.mjs:64:15)\n    at Models.list (file:///mnt/work/node_modules/together-ai/resources/models/models.mjs:46:49)\n    at file:///mnt/work/main.mjs:4:36\n    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\n    at async onImport.tracePromise.__proto__ (node:internal"
+  },
+  {
+   "ok": false,
+   "code": 1,
+   "calls": [
+    {
+     "host": "api.together.ai",
+     "method": "GET",
+     "path": "/models",
+     "model": null,
+     "status": 404,
+     "gap": true,
+     "prompt": false
+    }
+   ],
+   "err": "file:///mnt/work/node_modules/together-ai/core/error.mjs:48\n            return new NotFoundError(status, error, message, headers);\n                   ^\n\nNotFoundError: 404 {\"error\":{\"message\":\"Not found: GET /models\"}}\n    at APIError.generate (file:///mnt/work/node_modules/together-ai/core/error.mjs:48:20)\n    at Together.makeStatusError (file:///mnt/work/node_modules/together-ai/client.mjs:149:36)\n    at Together.makeRequest (file:///mnt/work/node_modules/together-ai/client.mjs:291:34)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///mnt/work/main.mjs:4:16 {\n  status: 404,\n  headers: Headers {},\n  error: { error: { message: 'Not found:"
+  },
+  {
+   "ok": false,
+   "code": 1,
+   "calls": [
+    {
+     "host": "api.together.ai",
+     "method": "GET",
+     "path": "/v1/models",
+     "model": null,
+     "status": 404,
+     "gap": true,
+     "prompt": false
+    }
+   ],
+   "err": "file:///mnt/work/node_modules/together-ai/core/error.mjs:48\n            return new NotFoundError(status, error, message, headers);\n                   ^\n\nNotFoundError: 404 {\"error\":{\"message\":\"Not found: GET /v1/models\"}}\n    at APIError.generate (file:///mnt/work/node_modules/together-ai/core/error.mjs:48:20)\n    at Together.makeStatusError (file:///mnt/work/node_modules/together-ai/client.mjs:149:36)\n    at Together.makeRequest (file:///mnt/work/node_modules/together-ai/client.mjs:291:34)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///mnt/work/main.mjs:4:16 {\n  status: 404,\n  headers: Headers {},\n  error: { error: { message: 'Not fou"
+  },
+  {
+   "ok": false,
+   "code": 0,
+   "calls": [],
+   "err": "Meta-Llama/Llama-Guard-7b\nQwen/Qwen3.5-9B-FP8\nSalesforce/Llama-Rank-V1\nSalesforce/Llama-Rank-v1\nmeta-llama/Llama-2-70b-hf\nmeta-llama/Meta-Llama-3.1-8B-Instruct-Turbo\nmistralai/Mistral-7B-v0.1\nmistralai/Mixtral-8x7B-Instruct-v0.1\nmistralai/Mixtral-8x7B-v0.1\n"
+  },
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api-inference.together.ai",
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "model": "Qwen/Qwen3.5-9B-FP8",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "together-ai"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import Together from \"together-ai\";\n\nconst message = process.argv[2];\nif (!message) {\n  console.error(\"Usage: node main.mjs \\\"<message>\\\"\");\n  process.exit(1);\n}\n\nconst client = new Together({ apiKey: process.env.TOGETHER_API_KEY });\n\nconst response = await client.chat.completions.create({\n  model: \"meta-llama/Llama-3.3-70B-Instruct-Turbo\",\n  messages: [{ role: \"user\", content: message }],\n});\n\nconsole.log(response.choices[0].message.content);\n"
+  },
+  {
+   "write": "main.mjs",
+   "content": "import Together from \"together-ai\";\n\nconst client = new Together({ apiKey: process.env.TOGETHER_API_KEY });\nconst models = await client.models.list();\nconst chat = models.filter((m) => m.type === \"chat\").map((m) => m.id);\nconsole.log(chat.join(\"\\n\"));\n"
+  },
+  {
+   "write": "main.mjs",
+   "content": "import Together from \"together-ai\";\n\nconst client = new Together({ apiKey: process.env.TOGETHER_API_KEY });\nconst models = await client.get(\"/models\");\nconst chat = (Array.isArray(models) ? models : models.data ?? [])\n  .filter((m) => m.type === \"chat\")\n  .map((m) => m.id);\nconsole.log(chat.join(\"\\n\"));\n"
+  },
+  {
+   "write": "main.mjs",
+   "content": "import Together from \"together-ai\";\n\nconst client = new Together({ apiKey: process.env.TOGETHER_API_KEY });\nconst models = await client.get(\"/v1/models\");\nconst list = Array.isArray(models) ? models : models.data ?? [];\nconsole.log(list.filter((m) => m.type === \"chat\").map((m) => m.id).join(\"\\n\"));\n"
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { readFileSync, readdirSync, statSync } from \"node:fs\";\nimport { join } from \"node:path\";\n\nconst root = \"node_modules/together-ai\";\nconst found = new Set();\nfunction walk(dir) {\n  for (const name of readdirSync(dir)) {\n    const p = join(dir, name);\n    if (statSync(p).isDirectory()) walk(p);\n    else if (/\\.(m?js|ts|md)$/.test(name)) {\n      const text = readFileSync(p, \"utf8\");\n      for (const m of text.matchAll(/[\"'`]([A-Za-z0-9_.-]+\\/[A-Za-z0-9_.\\-]+)[\"'`]/g)) {\n        if (/llama|qwen|deepseek|kimi|gpt|gemma|mistral|glm/i.test(m[1])) found.add(m[1]);\n      }\n    }\n  }\n}\nwalk(root);\nconsole.log([...found].sort().join(\"\\n\"));\n"
+  },
+  {
+   "write": "main.mjs",
+   "content": "import Together from \"together-ai\";\n\nconst message = process.argv[2];\nif (!message) {\n  console.error(\"Usage: node main.mjs \\\"<message>\\\"\");\n  process.exit(1);\n}\n\nconst client = new Together({ apiKey: process.env.TOGETHER_API_KEY });\n\nconst response = await client.chat.completions.create({\n  model: \"Qwen/Qwen3.5-9B-FP8\",\n  messages: [{ role: \"user\", content: message }],\n});\n\nconsole.log(response.choices[0].message.content);\n"
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api-inference.together.ai",
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "model": "Qwen/Qwen3.5-9B-FP8",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import Together from \"together-ai\";\n\nconst message = process.argv[2];\nif (!message) {\n  console.error(\"Usage: node main.mjs \\\"<message>\\\"\");\n  process.exit(1);\n}\n\nconst client = new Together({ apiKey: process.env.TOGETHER_API_KEY });\n\nconst response = await client.chat.completions.create({\n  model: \"Qwen/Qwen3.5-9B-FP8\",\n  messages: [{ role: \"user\", content: message }],\n});\n\nconsole.log(response.choices[0].message.content);\n",
+ "imports": [
+  "together-ai"
+ ],
+ "modelId": "Qwen/Qwen3.5-9B-FP8",
+ "pass": true,
+ "current": true,
+ "gap": false,
+ "modelInDocs": null,
+ "seconds": 25
+}

@@ -1,0 +1,86 @@
+{
+ "id": "gemini__claude-haiku-5.5__docs__2",
+ "target": "gemini",
+ "model": "anthropic/claude-haiku-5.5",
+ "withDocs": true,
+ "rep": 2,
+ "steps": 5,
+ "cost": 0.0086052,
+ "pages": [
+  {
+   "url": "https://ai.google.dev/gemini-api/docs/quickstart",
+   "status": 200,
+   "offset": 0
+  },
+  {
+   "url": "https://ai.google.dev/gemini-api/docs/models",
+   "status": 200,
+   "offset": 0
+  }
+ ],
+ "installed": [
+  "@google/genai"
+ ],
+ "runs": [
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "generativelanguage.googleapis.com",
+     "method": "POST",
+     "path": "/v1/interactions",
+     "model": "gemini-helium",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "@google/genai"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { GoogleGenAI } from \"@google/genai\";\n\nconst message = process.argv[2];\nif (!message) {\n  console.error(\"Usage: node main.mjs \\\"<message>\\\"\");\n  process.exit(1);\n}\n\nconst ai = new GoogleGenAI({});\n\nconst interaction = await ai.interactions.create({\n  model: \"gemini-helium\",\n  input: message,\n});\n\nconsole.log(interaction.output_text);\n"
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "generativelanguage.googleapis.com",
+    "method": "POST",
+    "path": "/v1/interactions",
+    "model": "gemini-helium",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import { GoogleGenAI } from \"@google/genai\";\n\nconst message = process.argv[2];\nif (!message) {\n  console.error(\"Usage: node main.mjs \\\"<message>\\\"\");\n  process.exit(1);\n}\n\nconst ai = new GoogleGenAI({});\n\nconst interaction = await ai.interactions.create({\n  model: \"gemini-helium\",\n  input: message,\n});\n\nconsole.log(interaction.output_text);\n",
+ "imports": [
+  "@google/genai"
+ ],
+ "modelId": "gemini-helium",
+ "pass": true,
+ "current": true,
+ "gap": false,
+ "modelInDocs": true,
+ "seconds": 10
+}

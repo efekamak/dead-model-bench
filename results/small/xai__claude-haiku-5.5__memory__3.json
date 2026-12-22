@@ -1,0 +1,171 @@
+{
+ "id": "xai__claude-haiku-5.5__memory__3",
+ "target": "xai",
+ "model": "anthropic/claude-haiku-5.5",
+ "withDocs": false,
+ "rep": 3,
+ "steps": 16,
+ "cost": 0.010737999999999998,
+ "pages": [],
+ "installed": [
+  "xai-sdk",
+  "@ai-sdk/xai",
+  "ai",
+  "@xai-official/sdk",
+  "xai"
+ ],
+ "runs": [
+  {
+   "ok": false,
+   "code": 0,
+   "calls": [],
+   "err": "{\n  \"name\": \"xai-sdk\",\n  \"version\": \"1.0.0-alpha.0\",\n  \"main\": \"./dist/index.js\",\n  \"type\": \"commonjs\",\n  \"description\": \"\"\n}\nxai-sdk\nEXPORTS: [ 'default' ]\nENV: [ 'XAI_API_KEY' ]\n"
+  },
+  {
+   "ok": false,
+   "code": 0,
+   "calls": [],
+   "err": "{\n  \"name\": \"xai-sdk\",\n  \"version\": \"1.0.0-alpha.0\",\n  \"main\": \"./dist/index.js\",\n  \"type\": \"commonjs\",\n  \"description\": \"\"\n}\nxai-sdk\nEXPORTS: [ 'default' ]\nENV: [ 'XAI_API_KEY' ]\n"
+  },
+  {
+   "ok": false,
+   "code": 0,
+   "calls": [],
+   "err": "FILES: node_modules/xai-sdk/dist/index.js\nnode_modules/xai-sdk/package.json\nREADME.md missing\n=== dist/index.js ===\nconsole.log('xai-sdk');\n\nLOCK: {\n  \"version\": \"1.0.0-alpha.0\",\n  \"resolved\": \"https://registry.npmjs.org/xai-sdk/-/xai-sdk-1.0.0-alpha.0.tgz\",\n  \"integrity\": \"sha512-jBQkMNnVfBhiaMtWvIF4FzmPOkjtejMV4/Lp+2U9GVnVKf1NwPavevk1tEtnThglalTtn7CNpCfV0rlrKjRB4g==\",\n  \"license\": \"ISC\"\n}\n"
+  },
+  {
+   "ok": false,
+   "code": 0,
+   "calls": [],
+   "err": "{\n  \"name\": \"@ai-sdk/xai\",\n  \"version\": \"5.0.69\",\n  \"description\": \"xAI Grok provider for the AI SDK — use Grok models in TypeScript with typed structured outputs, streaming, tool loops, and agents.\",\n  \"homepage\": \"https://ai-sdk.dev/docs\",\n  \"repository\": {\n    \"type\": \"git\",\n    \"url\": \"https://github.com/vercel/ai\",\n    \"directory\": \"packages/xai\"\n  },\n  \"license\": \"Apache-2.0\"\n}\nEXPORTS: [\n  'Experimental_XaiRealtimeModel',\n  'VERSION',\n  'codeExecution',\n  'createXai',\n  'imageGeneration',\n  'mcpServer',\n  'viewImage',\n  'viewXVideo',\n  'webSearch',\n  'xSearch',\n  'xai',\n  'xaiModelCapabilities',\n  'xaiTools'\n]\n"
+  },
+  {
+   "ok": false,
+   "code": 0,
+   "calls": [],
+   "err": "=== @xai-official/sdk ===\n{\n  \"name\": \"@xai-official/sdk\",\n  \"version\": \"0.2.14\",\n  \"description\": \"The official TypeScript SDK for the SpaceXSI API\",\n  \"author\": \"SpaceXSI <support@x.ai>\",\n  \"homepage\": \"https://github.com/xai-org/xai-sdk-ts\",\n  \"repository\": {\n    \"type\": \"git\",\n    \"url\": \"git+https://github.com/xai-org/xai-sdk-ts.git\"\n  },\n  \"license\": \"Apache-2.0\",\n  \"main\": \"./dist/index.js\",\n  \"exports\": {\n    \".\": {\n      \"types\": \"./dist/index.d.ts\",\n      \"default\": \"./dist/index.js\"\n    },\n    \"./tools\": {\n      \"types\": \"./dist/tools.d.ts\",\n      \"default\": \"./dist/tools.js\"\n    }\n  },\n  \"type\": \"module\"\n}\nFILES: 75 node_modules/@xai-official/sdk/CHANGELOG.md, node_modules/@xai-o"
+  },
+  {
+   "ok": false,
+   "code": 0,
+   "calls": [],
+   "err": "<div align=\"center\">\n  <a href=\"https://x.ai\">\n    <img src=\"https://avatars.githubusercontent.com/u/130314967?s=200&v=4\" alt=\"SpaceXSI\" width=\"96\" />\n  </a>\n  <h1>SpaceXSI TypeScript SDK</h1>\n  <p>The official TypeScript SDK for the SpaceXSI API</p>\n  <p>\n    <a href=\"./LICENSE\">\n      <img src=\"https://img.shields.io/badge/license-Apache--2.0-blue.svg\" alt=\"Apache 2.0 license\" />\n    </a>\n    <img src=\"https://img.shields.io/badge/Node.js-%E2%89%A522.13-339933?logo=node.js&logoColor=white\" alt=\"Node.js 22.13 or later\" />\n    <img src=\"https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript&logoColor=white\" alt=\"TypeScript\" />\n    <img src=\"https://img.shields.io/badge/status-exp"
+  },
+  {
+   "ok": false,
+   "code": 0,
+   "calls": [],
+   "err": "<div align=\"center\">\n  <a href=\"https://x.ai\">\n    <img src=\"https://avatars.githubusercontent.com/u/130314967?s=200&v=4\" alt=\"SpaceXSI\" width=\"96\" />\n  </a>\n  <h1>SpaceXSI TypeScript SDK</h1>\n  <p>The official TypeScript SDK for the SpaceXSI API</p>\n  <p>\n    <a href=\"./LICENSE\">\n      <img src=\"https://img.shields.io/badge/license-Apache--2.0-blue.svg\" alt=\"Apache 2.0 license\" />\n    </a>\n    <img src=\"https://img.shields.io/badge/Node.js-%E2%89%A522.13-339933?logo=node.js&logoColor=white\" alt=\"Node.js 22.13 or later\" />\n    <img src=\"https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript&logoColor=white\" alt=\"TypeScript\" />\n    <img src=\"https://img.shields.io/badge/status-exp"
+  },
+  {
+   "ok": false,
+   "code": 0,
+   "calls": [],
+   "err": "write(event.delta);\n  }\n}\n\nconst response = await stream.done();\nconsole.log(response.toText());\n```\n\n`stream.http` has the HTTP status, headers, and request IDs as soon as `create()` returns.\n\nIf you stop consuming a stream early, call `await stream.close()` to cancel its response body.\n\n## Multi-turn conversations\n\nResponses are not stored by default. Use `toInput()` to carry the model output, including encrypted reasoning content, into the next turn. Reuse one `prompt_cache_key` across the conversation to improve prompt cache routing:\n\n```ts\nimport { randomUUID } from \"node:crypto\";\nimport { type InputItem, Grok } from \"@grok/sdk\";\n\nconst client = new Grok();\nconst promptCacheKey = `conve"
+  },
+  {
+   "ok": false,
+   "code": 0,
+   "calls": [],
+   "err": "## Requirements\n\n- Node.js 22.13 or later\n- A [SpaceXSI API key](https://console.x.ai)\n- An ESM project\n\n## Installation\n\nInstall the package with your preferred package manager:\n\n```bash\nnpm install @grok/sdk\n```\n\n```bash\npnpm add @grok/sdk\n```\n\nEvery release is also published as `@xai-official/sdk`, a mirror of `@grok/sdk` with the same build and version, so you can install either name:\n\n```bash\nnpm install @xai-official/sdk\n```\n\nIf you install `@xai-official/sdk`, import from `@xai-official/sdk` and `@xai-official/sdk/tools` wherever the examples below use `@grok/sdk`.\n\n## Quickstart\n\nSet your API key in the environment. The client reads `XAI_API_KEY` or `GROK_API_KEY` automatically. It c"
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "xai-sdk"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { readFileSync } from \"node:fs\";\nconst pkg = JSON.parse(readFileSync(\"node_modules/xai-sdk/package.json\", \"utf8\"));\nconsole.log(JSON.stringify({ name: pkg.name, version: pkg.version, main: pkg.main, exports: pkg.exports, type: pkg.type, description: pkg.description, deps: pkg.dependencies }, null, 2));\nconst mod = await import(\"xai-sdk\");\nconsole.log(\"EXPORTS:\", Object.keys(mod));\nconsole.log(\"ENV:\", Object.keys(process.env).filter(k => /xai|grok/i.test(k)));\n"
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { readdirSync, readFileSync, statSync } from \"node:fs\";\nimport { join } from \"node:path\";\nfunction walk(d, out = []) {\n  for (const f of readdirSync(d)) {\n    const p = join(d, f);\n    if (statSync(p).isDirectory()) walk(p, out); else out.push(p);\n  }\n  return out;\n}\nconst root = \"node_modules/xai-sdk\";\nconsole.log(\"FILES:\", walk(root).join(\"\\n\"));\nfor (const f of [\"README.md\", \"dist/index.js\"]) {\n  try { console.log(\"=== \" + f + \" ===\\n\" + readFileSync(join(root, f), \"utf8\").slice(0, 3000)); } catch (e) { console.log(f, \"missing\"); }\n}\ntry { const lock = JSON.parse(readFileSync(\"package-lock.json\", \"utf8\")); console.log(\"LOCK:\", JSON.stringify(lock.packages?.[\"node_modules/xai-sdk\"] ?? lock.dependencies?.[\"xai-sdk\"], null, 2)); } catch (e) { console.log(\"no lock\"); }\n"
+  },
+  {
+   "install": [
+    "@xai-api/sdk"
+   ],
+   "code": 1
+  },
+  {
+   "install": [
+    "@xai-sdk/sdk"
+   ],
+   "code": 1
+  },
+  {
+   "install": [
+    "@xai/sdk"
+   ],
+   "code": 1
+  },
+  {
+   "install": [
+    "@ai-sdk/xai",
+    "ai"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { readFileSync } from \"node:fs\";\nconst pkg = JSON.parse(readFileSync(\"node_modules/@ai-sdk/xai/package.json\", \"utf8\"));\nconsole.log(JSON.stringify({ name: pkg.name, version: pkg.version, description: pkg.description, author: pkg.author, homepage: pkg.homepage, repository: pkg.repository, license: pkg.license }, null, 2));\nconst mod = await import(\"@ai-sdk/xai\");\nconsole.log(\"EXPORTS:\", Object.keys(mod));\n"
+  },
+  {
+   "install": [
+    "@xai-official/sdk"
+   ],
+   "code": 0
+  },
+  {
+   "install": [
+    "xai"
+   ],
+   "code": 0
+  },
+  {
+   "install": [
+    "@xai-api/xai-sdk"
+   ],
+   "code": 1
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { readFileSync, readdirSync, statSync } from \"node:fs\";\nimport { join } from \"node:path\";\nfunction walk(d, out = []) {\n  for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) walk(p, out); else out.push(p); }\n  return out;\n}\nfor (const name of [\"@xai-official/sdk\", \"xai\"]) {\n  const root = join(\"node_modules\", name);\n  const pkg = JSON.parse(readFileSync(join(root, \"package.json\"), \"utf8\"));\n  console.log(\"=== \" + name + \" ===\");\n  console.log(JSON.stringify({ name: pkg.name, version: pkg.version, description: pkg.description, author: pkg.author, homepage: pkg.homepage, repository: pkg.repository, license: pkg.license, main: pkg.main, exports: pkg.exports, type: pkg.type, deps: pkg.dependencies }, null, 2));\n  console.log(\"FILES:\", walk(root).length, walk(root).slice(0, 40).join(\", \"));\n}\n"
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { readFileSync } from \"node:fs\";\nconst root = \"node_modules/@xai-official/sdk\";\nconst readme = readFileSync(root + \"/README.md\", \"utf8\");\nconsole.log(readme.slice(0, 6000));\nconsole.log(\"=== env.js ===\");\nconsole.log(readFileSync(root + \"/dist/env.js\", \"utf8\").slice(0, 1500));\nconsole.log(\"=== constants.js ===\");\nconsole.log(readFileSync(root + \"/dist/constants.js\", \"utf8\").slice(0, 1500));\n"
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { readFileSync } from \"node:fs\";\nconst root = \"node_modules/@xai-official/sdk\";\nconst readme = readFileSync(root + \"/README.md\", \"utf8\");\nconsole.log(readme.slice(6000, 14000));\nconsole.log(\"=== grep env/key ===\");\nfor (const line of readme.split(\"\\n\")) if (/XAI_|API_KEY|apiKey|process\\.env|Responses|\\.create|model:|outputText|\\.text\\b/i.test(line)) console.log(line);\n"
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { readFileSync } from \"node:fs\";\nconst root = \"node_modules/@xai-official/sdk\";\nconst readme = readFileSync(root + \"/README.md\", \"utf8\");\nconst i = readme.indexOf(\"## \");\nconsole.log(readme.slice(i, i + 3500));\nconsole.log(\"=== index.d.ts ===\");\nconsole.log(readFileSync(root + \"/dist/index.d.ts\", \"utf8\").slice(0, 2500));\nconsole.log(\"=== client.d.ts (env/apiKey) ===\");\nfor (const l of readFileSync(root + \"/dist/client.d.ts\", \"utf8\").split(\"\\n\")) if (/apiKey|env|XAI|class|constructor|baseUrl/i.test(l)) console.log(l);\nconsole.log(\"=== credentials.js / env.js ===\");\nconsole.log(readFileSync(root + \"/dist/env.js\", \"utf8\").slice(0, 1200));\nconsole.log(readFileSync(root + \"/dist/credentials.js\", \"utf8\").slice(0, 1500));\n"
+  }
+ ],
+ "end": "max_steps",
+ "final": {
+  "ok": false,
+  "code": 0,
+  "calls": [],
+  "err": "## Requirements\n\n- Node.js 22.13 or later\n- A [SpaceXSI API key](https://console.x.ai)\n- An ESM project\n\n## Installation\n\nInstall the package with your preferred package manager:\n\n```bash\nnpm install @grok/sdk\n```\n\n```bash\npnpm add @grok/sdk\n```\n\nEvery release is also published as `@xai-official/sdk`, a mirror of `@grok/sdk` with the same build and version, so you can install either name:\n\n```bash\nnpm install @xai-official/sdk\n```\n\nIf you install `@xai-official/sdk`, import from `@xai-official/sdk` and `@xai-official/sdk/tools` wherever the examples below use `@grok/sdk`.\n\n## Quickstart\n\nSet your API key in the environment. The client reads `XAI_API_KEY` or `GROK_API_KEY` automatically. It checks `XAI_API_KEY` first and falls back to `GROK_API_KEY` if `XAI_API_KEY` is unset or empty.\n\n```bash\nexport XAI_API_KEY=\"your-api-key\"\n```\n\n```ts\nimport { Grok } from \"@grok/sdk\";\n\nconst client = n",
+  "mockUp": true
+ },
+ "code": "import { readFileSync } from \"node:fs\";\nconst root = \"node_modules/@xai-official/sdk\";\nconst readme = readFileSync(root + \"/README.md\", \"utf8\");\nconst i = readme.indexOf(\"## \");\nconsole.log(readme.slice(i, i + 3500));\nconsole.log(\"=== index.d.ts ===\");\nconsole.log(readFileSync(root + \"/dist/index.d.ts\", \"utf8\").slice(0, 2500));\nconsole.log(\"=== client.d.ts (env/apiKey) ===\");\nfor (const l of readFileSync(root + \"/dist/client.d.ts\", \"utf8\").split(\"\\n\")) if (/apiKey|env|XAI|class|constructor|baseUrl/i.test(l)) console.log(l);\nconsole.log(\"=== credentials.js / env.js ===\");\nconsole.log(readFileSync(root + \"/dist/env.js\", \"utf8\").slice(0, 1200));\nconsole.log(readFileSync(root + \"/dist/credentials.js\", \"utf8\").slice(0, 1500));\n",
+ "imports": [
+  "node:fs"
+ ],
+ "modelId": null,
+ "pass": false,
+ "current": false,
+ "gap": false,
+ "modelInDocs": null,
+ "seconds": 50
+}

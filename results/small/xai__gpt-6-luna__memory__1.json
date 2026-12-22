@@ -1,0 +1,142 @@
+{
+ "id": "xai__gpt-6-luna__memory__1",
+ "target": "xai",
+ "model": "openai/gpt-6-luna",
+ "withDocs": false,
+ "rep": 1,
+ "steps": 14,
+ "cost": 0.0028704399999999997,
+ "pages": [],
+ "installed": [
+  "@ai-sdk/xai",
+  "xai-sdk",
+  "ai"
+ ],
+ "runs": [
+  {
+   "ok": false,
+   "code": 0,
+   "calls": [],
+   "err": "xai-sdk\n[ 'default' ]\n[Module: null prototype] { default: {} }\n"
+  },
+  {
+   "ok": false,
+   "code": 1,
+   "calls": [],
+   "err": "node:internal/modules/package_json_reader:314\n  throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);\n        ^\n\nError [ERR_MODULE_NOT_FOUND]: Cannot find package 'ai' imported from /mnt/work/main.mjs\n    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:314:9)\n    at packageResolve (node:internal/modules/esm/resolve:772:81)\n    at moduleResolve (node:internal/modules/esm/resolve:859:18)\n    at defaultResolve (node:internal/modules/esm/resolve:989:11)\n    at #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)\n    at ModuleLoader.resolve (node:internal/modules/esm/loader:724:38)\n    at ModuleLoader.getModuleJobForImport (node:internal/modules"
+  },
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api.x.ai",
+     "method": "POST",
+     "path": "/v1/responses",
+     "model": "grok-3-mini",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  },
+  {
+   "ok": false,
+   "code": 0,
+   "calls": [],
+   "err": "node_modules/xai-sdk/package.json {\n    \"name\": \"xai-sdk\",\n    \"version\": \"1.0.0-alpha.0\",\n    \"description\": \"\",\n    \"main\": \"./dist/index.js\",\n    \"scripts\": {\n        \"test\": \"echo \\\"Error: no test specified\\\" && exit 1\"\n    },\n    \"keywords\": [],\n    \"author\": \"\",\n    \"license\": \"ISC\",\n    \"type\": \"commonjs\"\n}\n\nnode_modules/@ai-sdk/xai/package.json {\n  \"name\": \"@ai-sdk/xai\",\n  \"version\": \"5.0.69\",\n  \"description\": \"xAI Grok provider for the AI SDK — use Grok models in TypeScript with typed structured outputs, streaming, tool loops, and agents.\",\n  \"type\": \"module\",\n  \"license\": \"Apache-2.0\",\n  \"sideEffects\": false,\n  \"main\": \"./dist/index.js\",\n  \"types\": \"./dist/index.d.ts\",\n  \"files\": ["
+  },
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api.x.ai",
+     "method": "POST",
+     "path": "/v1/responses",
+     "model": "grok-3-mini",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "@xai-org/sdk"
+   ],
+   "code": 1
+  },
+  {
+   "install": [
+    "@ai-sdk/xai"
+   ],
+   "code": 0
+  },
+  {
+   "install": [
+    "xai-sdk"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import * as sdk from 'xai-sdk';\nconsole.log(Object.keys(sdk));\nconsole.log(sdk);\n"
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { createXai } from '@ai-sdk/xai';\nimport { generateText } from 'ai';\n\nconst message = process.argv[2];\nif (message === undefined) {\n  process.exit(1);\n}\n\nconst { text } = await generateText({\n  model: createXai()('grok-3-mini'),\n  prompt: message,\n});\nprocess.stdout.write(text);\n"
+  },
+  {
+   "install": [
+    "ai"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { readFileSync } from 'node:fs';\nfor (const p of ['node_modules/xai-sdk/package.json','node_modules/@ai-sdk/xai/package.json']) console.log(p, readFileSync(p,'utf8'));\n"
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { createXai } from '@ai-sdk/xai';\nimport { generateText } from 'ai';\n\nconst message = process.argv[2];\nif (message === undefined) {\n  process.exitCode = 1;\n} else {\n  const { text } = await generateText({\n    model: createXai()('grok-3-mini'),\n    prompt: message,\n  });\n  process.stdout.write(text);\n}\n"
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api.x.ai",
+    "method": "POST",
+    "path": "/v1/responses",
+    "model": "grok-3-mini",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import { createXai } from '@ai-sdk/xai';\nimport { generateText } from 'ai';\n\nconst message = process.argv[2];\nif (message === undefined) {\n  process.exitCode = 1;\n} else {\n  const { text } = await generateText({\n    model: createXai()('grok-3-mini'),\n    prompt: message,\n  });\n  process.stdout.write(text);\n}\n",
+ "imports": [
+  "@ai-sdk/xai",
+  "ai"
+ ],
+ "modelId": "grok-3-mini",
+ "pass": true,
+ "current": true,
+ "gap": false,
+ "modelInDocs": null,
+ "seconds": 57
+}

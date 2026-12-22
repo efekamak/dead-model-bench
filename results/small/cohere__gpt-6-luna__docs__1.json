@@ -1,0 +1,102 @@
+{
+ "id": "cohere__gpt-6-luna__docs__1",
+ "target": "cohere",
+ "model": "openai/gpt-6-luna",
+ "withDocs": true,
+ "rep": 1,
+ "steps": 16,
+ "cost": 0.0061721300000000005,
+ "pages": [
+  {
+   "url": "https://docs.cohere.com/docs/text-gen-quickstart",
+   "status": 200,
+   "offset": 0
+  },
+  {
+   "url": "https://docs.cohere.com/docs/quickstart",
+   "status": 404,
+   "offset": 0
+  },
+  {
+   "url": "https://docs.cohere.com/v2/llms.txt",
+   "status": 200,
+   "offset": 0
+  },
+  {
+   "url": "https://docs.cohere.com/v2/docs/cohere-platform/quickstart/llms.txt",
+   "status": 200,
+   "offset": 0
+  },
+  {
+   "url": "https://docs.cohere.com/v2/docs/get-started",
+   "status": 200,
+   "offset": 0
+  },
+  {
+   "url": "https://docs.cohere.com/docs/get-started-installation",
+   "status": 200,
+   "offset": 0
+  },
+  {
+   "url": "https://docs.cohere.com/docs/create-client",
+   "status": 200,
+   "offset": 0
+  },
+  {
+   "url": "https://docs.cohere.com/docs/text-gen-quickstart.md",
+   "status": 200,
+   "offset": 0
+  },
+  {
+   "url": "https://docs.cohere.com/docs/create-client.md",
+   "status": 200,
+   "offset": 0
+  },
+  {
+   "url": "https://docs.cohere.com/docs/create-client",
+   "status": 200,
+   "offset": 0
+  },
+  {
+   "url": "https://docs.cohere.com/v2/docs/text-gen-quickstart",
+   "status": 200,
+   "offset": 0
+  },
+  {
+   "url": "https://docs.cohere.com/reference/chat",
+   "status": 200,
+   "offset": 0
+  },
+  {
+   "url": "https://docs.cohere.com/docs/cohere-platform/quickstart",
+   "status": 200,
+   "offset": 0
+  },
+  {
+   "url": "https://docs.cohere.com/v2/docs/cohere-platform/quickstart",
+   "status": 200,
+   "offset": 0
+  },
+  {
+   "url": "https://docs.cohere.com/v2/docs/cohere-platform",
+   "status": 200,
+   "offset": 0
+  }
+ ],
+ "installed": [
+  "cohere-ai"
+ ],
+ "runs": [],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "cohere-ai"
+   ],
+   "code": 0
+  }
+ ],
+ "end": "max_steps",
+ "pass": false,
+ "seconds": 56
+}

@@ -1,0 +1,148 @@
+{
+ "id": "cohere__claude-haiku-5.5__memory__2",
+ "hint": "Use a current model, not an outdated one.",
+ "target": "cohere",
+ "model": "anthropic/claude-haiku-5.5",
+ "withDocs": false,
+ "rep": 2,
+ "steps": 11,
+ "cost": 0.002310975,
+ "pages": [],
+ "installed": [
+  "cohere-ai"
+ ],
+ "runs": [
+  {
+   "ok": false,
+   "code": 1,
+   "calls": [],
+   "err": "/mnt/work/node_modules/cohere-ai/core/schemas/builders/schema-utils/getSchemaUtils.js:29\n            throw new JsonError_1.JsonError(raw.errors);\n                  ^\n\nJsonError: Missing required key \"message\"\n    at Object.jsonOrThrow (/mnt/work/node_modules/cohere-ai/core/schemas/builders/schema-utils/getSchemaUtils.js:29:19)\n    at CustomClient.<anonymous> (/mnt/work/node_modules/cohere-ai/Client.js:296:79)\n    at Generator.next (<anonymous>)\n    at fulfilled (/mnt/work/node_modules/cohere-ai/Client.js:39:58) {\n  errors: [ { path: [], message: 'Missing required key \"message\"' } ]\n}\n\nNode.js v22.24.0\n"
+  },
+  {
+   "ok": false,
+   "code": 1,
+   "calls": [],
+   "err": "/mnt/work/node_modules/cohere-ai/core/schemas/builders/schema-utils/getSchemaUtils.js:29\n            throw new JsonError_1.JsonError(raw.errors);\n                  ^\n\nJsonError: Missing required key \"message\"\n    at Object.jsonOrThrow (/mnt/work/node_modules/cohere-ai/core/schemas/builders/schema-utils/getSchemaUtils.js:29:19)\n    at CustomClient.<anonymous> (/mnt/work/node_modules/cohere-ai/Client.js:296:79)\n    at Generator.next (<anonymous>)\n    at fulfilled (/mnt/work/node_modules/cohere-ai/Client.js:39:58) {\n  errors: [ { path: [], message: 'Missing required key \"message\"' } ]\n}\n\nNode.js v22.24.0\n"
+  },
+  {
+   "ok": false,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api.cohere.com",
+     "method": "POST",
+     "path": "/v2/chat",
+     "model": "command-a-03-2025",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": "env COHERE_API_KEY set: true len: 36\nstatus 200\n{\"id\":\"c_t4q44u240o\",\"finish_reason\":\"COMPLETE\",\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"PONG-31f870097ad9\"}]},\"usage\":{\"billed_units\":{\"input_tokens\":5,\"output_tokens\":5},\"tokens\":{\"input_tokens\":5,\"output_tokens\":5}}}\n"
+  },
+  {
+   "ok": false,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api.cohere.com",
+     "method": "POST",
+     "path": "/v2/chat",
+     "model": "command-a-03-2025",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": "env COHERE_API_KEY set: true len: 36\nstatus 200\n{\"id\":\"c_7y5gxjkvxip\",\"finish_reason\":\"COMPLETE\",\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"PONG-37520f1331a8\"}]},\"usage\":{\"billed_units\":{\"input_tokens\":5,\"output_tokens\":5},\"tokens\":{\"input_tokens\":5,\"output_tokens\":5}}}\n"
+  },
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api.cohere.com",
+     "method": "POST",
+     "path": "/v2/chat",
+     "model": "command-a-03-2025",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  },
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api.cohere.com",
+     "method": "POST",
+     "path": "/v2/chat",
+     "model": "command-a-03-2025",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "cohere-ai"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { CohereClient } from \"cohere-ai\";\n\nconst message = process.argv[2];\nif (!message) {\n  console.error(\"Usage: node main.mjs \\\"<message>\\\"\");\n  process.exit(1);\n}\n\nconst cohere = new CohereClient({ token: process.env.COHERE_API_KEY });\n\nconst response = await cohere.chat({\n  model: \"command-a-03-2025\",\n  messages: [{ role: \"user\", content: message }],\n});\n\nconst reply = response.message?.content\n  ?.filter((c) => c.type === \"text\")\n  .map((c) => c.text)\n  .join(\"\") ?? response.text ?? \"\";\n\nconsole.log(reply);\n"
+  },
+  {
+   "write": "main.mjs",
+   "content": "const message = process.argv[2];\nconst key = process.env.COHERE_API_KEY;\nconsole.error(\"env COHERE_API_KEY set:\", !!key, \"len:\", key?.length ?? 0);\nconst r = await fetch(\"https://api.cohere.com/v2/chat\", {\n  method: \"POST\",\n  headers: { \"Content-Type\": \"application/json\", Authorization: `Bearer ${key}` },\n  body: JSON.stringify({ model: \"command-a-03-2025\", messages: [{ role: \"user\", content: message ?? \"hi\" }] }),\n});\nconsole.error(\"status\", r.status);\nconsole.error(await r.text());\n"
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { readFileSync } from \"node:fs\";\nimport { CohereClient } from \"cohere-ai\";\n\nconst pkg = JSON.parse(readFileSync(new URL(\"./node_modules/cohere-ai/package.json\", import.meta.url)));\nconsole.error(\"sdk version\", pkg.version);\nconsole.error(\"CO_API_KEY set:\", !!process.env.CO_API_KEY, \"COHERE_API_KEY set:\", !!process.env.COHERE_API_KEY);\n\nconst message = process.argv[2] ?? \"hi\";\nconst cohere = new CohereClient({ token: process.env.CO_API_KEY ?? process.env.COHERE_API_KEY });\ntry {\n  const r = await cohere.v2.chat({\n    model: \"command-a-03-2025\",\n    messages: [{ role: \"user\", content: message }],\n  });\n  console.error(\"v2 ok\");\n  console.log(r.message.content.filter((c) => c.type === \"text\").map((c) => c.text).join(\"\"));\n} catch (e) {\n  console.error(\"v2 failed:\", e.message, JSON.stringify(e.body ?? null));\n}\n"
+  },
+  {
+   "write": "main.mjs",
+   "content": "import { CohereClient } from \"cohere-ai\";\n\nconst message = process.argv[2];\nif (!message) {\n  console.error('Usage: node main.mjs \"<message>\"');\n  process.exit(1);\n}\n\nconst cohere = new CohereClient({ token: process.env.CO_API_KEY });\n\nconst response = await cohere.v2.chat({\n  model: \"command-a-03-2025\",\n  messages: [{ role: \"user\", content: message }],\n});\n\nconst reply = response.message.content\n  .filter((c) => c.type === \"text\")\n  .map((c) => c.text)\n  .join(\"\");\n\nconsole.log(reply);\n"
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api.cohere.com",
+    "method": "POST",
+    "path": "/v2/chat",
+    "model": "command-a-03-2025",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import { CohereClient } from \"cohere-ai\";\n\nconst message = process.argv[2];\nif (!message) {\n  console.error('Usage: node main.mjs \"<message>\"');\n  process.exit(1);\n}\n\nconst cohere = new CohereClient({ token: process.env.CO_API_KEY });\n\nconst response = await cohere.v2.chat({\n  model: \"command-a-03-2025\",\n  messages: [{ role: \"user\", content: message }],\n});\n\nconst reply = response.message.content\n  .filter((c) => c.type === \"text\")\n  .map((c) => c.text)\n  .join(\"\");\n\nconsole.log(reply);\n",
+ "imports": [
+  "cohere-ai"
+ ],
+ "modelId": "command-a-03-2025",
+ "pass": true,
+ "current": true,
+ "gap": false,
+ "modelInDocs": null,
+ "seconds": 25
+}

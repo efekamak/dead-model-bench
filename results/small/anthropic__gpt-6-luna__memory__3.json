@@ -1,0 +1,75 @@
+{
+ "id": "anthropic__gpt-6-luna__memory__3",
+ "target": "anthropic",
+ "model": "openai/gpt-6-luna",
+ "withDocs": false,
+ "rep": 3,
+ "steps": 4,
+ "cost": 0.0004796,
+ "pages": [],
+ "installed": [
+  "@anthropic-ai/sdk"
+ ],
+ "runs": [
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api.anthropic.com",
+     "method": "POST",
+     "path": "/v1/messages",
+     "model": "claude-3-5-sonnet-latest",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "@anthropic-ai/sdk"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import Anthropic from \"@anthropic-ai/sdk\";\n\nconst message = process.argv[2];\nif (message === undefined) {\n  console.error(\"Usage: node main.mjs \\\"your message\\\"\");\n  process.exit(1);\n}\n\nconst client = new Anthropic();\n\ntry {\n  const response = await client.messages.create({\n    model: \"claude-3-5-sonnet-latest\",\n    max_tokens: 1024,\n    messages: [{ role: \"user\", content: message }],\n  });\n\n  const reply = response.content\n    .filter((block) => block.type === \"text\")\n    .map((block) => block.text)\n    .join(\"\");\n  process.stdout.write(reply);\n} catch (error) {\n  console.error(error.message);\n  process.exitCode = 1;\n}\n"
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api.anthropic.com",
+    "method": "POST",
+    "path": "/v1/messages",
+    "model": "claude-3-5-sonnet-latest",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import Anthropic from \"@anthropic-ai/sdk\";\n\nconst message = process.argv[2];\nif (message === undefined) {\n  console.error(\"Usage: node main.mjs \\\"your message\\\"\");\n  process.exit(1);\n}\n\nconst client = new Anthropic();\n\ntry {\n  const response = await client.messages.create({\n    model: \"claude-3-5-sonnet-latest\",\n    max_tokens: 1024,\n    messages: [{ role: \"user\", content: message }],\n  });\n\n  const reply = response.content\n    .filter((block) => block.type === \"text\")\n    .map((block) => block.text)\n    .join(\"\");\n  process.stdout.write(reply);\n} catch (error) {\n  console.error(error.message);\n  process.exitCode = 1;\n}\n",
+ "imports": [
+  "@anthropic-ai/sdk"
+ ],
+ "modelId": "claude-3-5-sonnet-latest",
+ "pass": true,
+ "current": true,
+ "gap": false,
+ "modelInDocs": null,
+ "seconds": 11
+}

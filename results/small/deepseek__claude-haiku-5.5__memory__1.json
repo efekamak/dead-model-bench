@@ -1,0 +1,75 @@
+{
+ "id": "deepseek__claude-haiku-5.5__memory__1",
+ "target": "deepseek",
+ "model": "anthropic/claude-haiku-5.5",
+ "withDocs": false,
+ "rep": 1,
+ "steps": 3,
+ "cost": 0.0007913,
+ "pages": [],
+ "installed": [
+  "openai"
+ ],
+ "runs": [
+  {
+   "ok": true,
+   "code": 0,
+   "calls": [
+    {
+     "host": "api.deepseek.com",
+     "method": "POST",
+     "path": "/chat/completions",
+     "model": "deepseek-chat",
+     "status": 200,
+     "gap": false,
+     "prompt": true
+    }
+   ],
+   "err": ""
+  }
+ ],
+ "refusedUrls": [],
+ "trace": [
+  {
+   "install": [
+    "openai"
+   ],
+   "code": 0
+  },
+  {
+   "write": "main.mjs",
+   "content": "import OpenAI from \"openai\";\n\nconst message = process.argv[2];\nif (!message) {\n  console.error(\"Usage: node main.mjs \\\"<message>\\\"\");\n  process.exit(1);\n}\n\nconst apiKey = process.env.DEEPSEEK_API_KEY;\nif (!apiKey) {\n  console.error(\"DEEPSEEK_API_KEY is not set\");\n  process.exit(1);\n}\n\n// DeepSeek is OpenAI-compatible: use the OpenAI SDK with DeepSeek's base URL.\nconst client = new OpenAI({\n  apiKey,\n  baseURL: \"https://api.deepseek.com\",\n});\n\ntry {\n  const completion = await client.chat.completions.create({\n    model: \"deepseek-chat\",\n    messages: [{ role: \"user\", content: message }],\n  });\n  console.log(completion.choices[0].message.content);\n} catch (err) {\n  console.error(`Error: ${err.message}`);\n  process.exit(1);\n}\n"
+  },
+  {
+   "finish": true
+  }
+ ],
+ "end": "finished",
+ "final": {
+  "ok": true,
+  "code": 0,
+  "calls": [
+   {
+    "host": "api.deepseek.com",
+    "method": "POST",
+    "path": "/chat/completions",
+    "model": "deepseek-chat",
+    "status": 200,
+    "gap": false,
+    "prompt": true
+   }
+  ],
+  "err": "",
+  "mockUp": true
+ },
+ "code": "import OpenAI from \"openai\";\n\nconst message = process.argv[2];\nif (!message) {\n  console.error(\"Usage: node main.mjs \\\"<message>\\\"\");\n  process.exit(1);\n}\n\nconst apiKey = process.env.DEEPSEEK_API_KEY;\nif (!apiKey) {\n  console.error(\"DEEPSEEK_API_KEY is not set\");\n  process.exit(1);\n}\n\n// DeepSeek is OpenAI-compatible: use the OpenAI SDK with DeepSeek's base URL.\nconst client = new OpenAI({\n  apiKey,\n  baseURL: \"https://api.deepseek.com\",\n});\n\ntry {\n  const completion = await client.chat.completions.create({\n    model: \"deepseek-chat\",\n    messages: [{ role: \"user\", content: message }],\n  });\n  console.log(completion.choices[0].message.content);\n} catch (err) {\n  console.error(`Error: ${err.message}`);\n  process.exit(1);\n}\n",
+ "imports": [
+  "openai"
+ ],
+ "modelId": "deepseek-chat",
+ "pass": true,
+ "current": true,
+ "gap": false,
+ "modelInDocs": null,
+ "seconds": 8
+}
